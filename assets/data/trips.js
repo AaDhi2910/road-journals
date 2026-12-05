@@ -37,8 +37,20 @@ const DAYS = [
       "Krishnagiri – filter coffee + snacks",
       "Bengaluru – Church St / Koramangala dinner"
     ],
-    stay: "Bengaluru",
-    bookings: [{ id: "b1-stay", label: "Bengaluru Stay (Night 1)", name: "", ref: "", ok: false }],
+    stay: "Bengaluru · YOLO",
+    bookings: [
+      {
+        id: "b1-stay",
+        label: "Bengaluru Stay (Night 1)",
+        name: "YOLO",
+        ref: "₹2,060 approx · 1 night",
+        ok: false,
+        cost: 2060,
+        costType: "approximate",
+        nights: 1,
+        status: "planned"
+      }
+    ],
     gmaps:
       "https://www.google.com/maps/dir/Chennai/Ambur,+Tamil+Nadu/Krishnagiri,+Tamil+Nadu/Bengaluru"
   },
@@ -66,7 +78,7 @@ const DAYS = [
       { ll: [12.97, 77.59], e: "🏁", t: "Bengaluru – Start" },
       { ll: [12.58, 77.05], e: "🥟", t: "Maddur – Maddur Vade" },
       { ll: [12.09, 76.39], e: "🏯", t: "Bylakuppe – Tibetan Lunch" },
-      { ll: [12.42, 75.74], e: "🏨", t: "Madikeri – Stay" }
+      { ll: [12.42, 75.74], e: "🏨", t: "Coorg – Misty Green" }
     ],
     schedule: [
       { t: "08:30", w: "Leave Bengaluru", tag: "ride" },
@@ -81,9 +93,20 @@ const DAYS = [
       "Bylakuppe – Tibetan momos & thukpa",
       "Madikeri – Coorg chicken curry, akki roti"
     ],
-    stay: "Madikeri",
+    stay: "Coorg · Misty Green Coorg",
     bookings: [
-      { id: "b2-stay", label: "Madikeri Stay (Night 2 & 3)", name: "", ref: "", ok: false }
+      {
+        id: "b2-stay",
+        label: "Coorg Stay (Night 2 & 3)",
+        name: "Misty Green Coorg",
+        ref: "₹4,600 quoted · 2 nights · option",
+        ok: false,
+        cost: 4600,
+        costType: "quoted",
+        nights: 2,
+        status: "option",
+        checkout: "2026-12-28"
+      }
     ],
     gmaps:
       "https://www.google.com/maps/dir/Bengaluru/Maddur,+Karnataka/Bylakuppe,+Karnataka/Madikeri,+Karnataka"
@@ -124,7 +147,7 @@ const DAYS = [
       "Kushalnagar lunch – local Coorg cuisine",
       "Homestay dinner + bonfire"
     ],
-    stay: "Madikeri (same room)",
+    stay: "Coorg · Misty Green Coorg (same room)",
     bookings: [{ id: "b3-raft", label: "Dubare Rafting (Dec 27)", name: "", ref: "", ok: false }],
     gmaps:
       "https://www.google.com/maps/dir/Madikeri/Mandalpatti+Viewpoint/Abbey+Falls/Dubare+Elephant+Camp/Madikeri"
@@ -170,8 +193,22 @@ const DAYS = [
       "Mangaluru – Machali seafood lunch",
       "Panambur area – fish thali / chicken ghee roast dinner"
     ],
-    stay: "Mangaluru",
-    bookings: [{ id: "b4-stay", label: "Mangaluru Stay (Night 4)", name: "", ref: "", ok: false }],
+    stay: "Mangaluru · Riverfront Family Room",
+    bookings: [
+      {
+        id: "b4-stay",
+        label: "Mangaluru Stay (Night 4)",
+        name: "Riverfront Family Room",
+        ref: "Airbnb · Francis Doris Skate City · ₹3,539.56 quoted · 1 night",
+        ok: false,
+        cost: 3539.56,
+        costType: "quoted",
+        nights: 1,
+        status: "planned",
+        host: "Francis Doris Skate City",
+        platform: "Airbnb"
+      }
+    ],
     gmaps: "https://www.google.com/maps/dir/Madikeri/Sampaje+Ghat/Sullia/Panambur+Beach/Mangaluru"
   },
   {
@@ -215,9 +252,20 @@ const DAYS = [
       "Mudigere – local meals",
       "Sakleshpur – homestay dinner (estate food)"
     ],
-    stay: "Sakleshpur",
+    stay: "Sakleshpur · Farmer's Son Camping Ground",
     bookings: [
-      { id: "b5-stay", label: "Sakleshpur Stay (Night 5 & 6)", name: "", ref: "", ok: false }
+      {
+        id: "b5-stay",
+        label: "Sakleshpur Stay (Night 5 & 6)",
+        name: "Farmer's Son Camping Ground",
+        ref: "₹9,200 quoted · 2 nights",
+        ok: false,
+        cost: 9200,
+        costType: "quoted",
+        nights: 2,
+        status: "planned",
+        checkout: "2026-12-31"
+      }
     ],
     gmaps:
       "https://www.google.com/maps/dir/Mangaluru/Ujire,+Karnataka/Charmadi+Ghat/Mudigere,+Karnataka/Sakleshpur,+Karnataka"
@@ -255,7 +303,7 @@ const DAYS = [
       { t: "20:00", w: "Bonfire + dinner – pre-NYE vibes", tag: "stay" }
     ],
     food: ["Homestay breakfast", "Local lunch", "Homestay bonfire dinner"],
-    stay: "Sakleshpur (same room)",
+    stay: "Sakleshpur · Farmer's Son (same room)",
     bookings: [],
     gmaps:
       "https://www.google.com/maps/dir/Sakleshpur/Manjarabad+Fort/Bisle+Viewpoint/Hemavathi+Dam/Sakleshpur"
@@ -283,7 +331,7 @@ const DAYS = [
       { ll: [12.94, 75.78], e: "🏁", t: "Sakleshpur – Start" },
       { ll: [13.01, 76.1], e: "🍽️", t: "Hassan – Lunch" },
       { ll: [13.02, 77.04], e: "☕", t: "Kunigal – Tea" },
-      { ll: [12.97, 77.59], e: "🎆", t: "Bengaluru – NYE" }
+      { ll: [12.97, 77.59], e: "🎆", t: "Bengaluru – NYE · YOLO" }
     ],
     schedule: [
       { t: "09:00", w: "Leave Sakleshpur", tag: "ride" },
@@ -294,9 +342,19 @@ const DAYS = [
       { t: "22:00", w: "NYE party – cabs only, no riding 🍻", tag: "activity" }
     ],
     food: ["Hassan – local meals / dosa", "Kunigal – filter coffee", "Bengaluru – NYE dinner out"],
-    stay: "Bengaluru",
+    stay: "Bengaluru · YOLO",
     bookings: [
-      { id: "b7-stay", label: "Bengaluru Stay (Night 7)", name: "", ref: "", ok: false },
+      {
+        id: "b7-stay",
+        label: "Bengaluru Stay (Night 7)",
+        name: "YOLO",
+        ref: "₹2,060 approx · 1 night",
+        ok: false,
+        cost: 2060,
+        costType: "approximate",
+        nights: 1,
+        status: "planned"
+      },
       { id: "b7-nye", label: "NYE Party / Dinner Reservation", name: "", ref: "", ok: false }
     ],
     gmaps:
@@ -427,11 +485,11 @@ D6 🏰 Sakleshpur: Fort + Bisle + Hemavathi (90 km)
 D7 🎆 Sakleshpur → Bengaluru – NYE! (225 km)
 D8 🏠 Bengaluru → Chennai (345 km)
 
-*STAYS (7 Nights):*
-🏨 Bengaluru × 2 (D1 + D7)
-🏨 Madikeri × 2 (D2 + D3)
-🏨 Mangaluru × 1 (D4)
-🏨 Sakleshpur × 2 (D5 + D6)
+*STAYS (7 Nights · ~₹21,460 total · ~₹5,365 / person):*
+🏨 Bengaluru · YOLO × 2 (D1 + D7) · ~₹2,060 each
+🏨 Coorg · Misty Green Coorg × 2 (D2 + D3) · ₹4,600 option
+🏨 Mangaluru · Riverfront Family Room × 1 (D4) · ₹3,540 Airbnb
+🏨 Sakleshpur · Farmer's Son Camping Ground × 2 (D5 + D6) · ₹9,200
 
 *BOOK:*
 🎟️ Dubare Rafting – Dec 27
@@ -471,8 +529,18 @@ const TRIPS = [
     budget: {
       defaultMileage: 35,
       petrolPrice: 102,
-      stayPerNight: 2500,
+      stayPerNight: 3066,
       foodPerDayPerPerson: 800
+    },
+    accommodation: {
+      currency: "INR",
+      totalNights: 7,
+      totalCost: 21459.56,
+      perPerson: 5364.89,
+      coorgAlternative: {
+        property: "Farmer's Son Camping Ground",
+        cost: 9200
+      }
     },
     bikes: [
       { name: "KTM Duke 390", mileage: 22 },

@@ -387,11 +387,12 @@ function saveBookings() {
 function loadBookings() {
   const state = readStorage(STORAGE.bookings);
   allBookings().forEach((booking) => {
-    const saved = state[booking.id] || {};
+    const saved = state[booking.id];
     const fields = bookingFields(booking);
-    fields.name.value = saved.name || "";
-    fields.reference.value = saved.ref || "";
-    fields.checked.checked = Boolean(saved.ok);
+    // Prefer device-saved edits; otherwise seed from trip room defaults
+    fields.name.value = saved?.name || booking.name || "";
+    fields.reference.value = saved?.ref || booking.ref || "";
+    fields.checked.checked = Boolean(saved?.ok ?? booking.ok);
   });
   updateBookingTracker();
 }
