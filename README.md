@@ -9,11 +9,14 @@ The homepage acts as a central archive, bringing all journeys together while all
 
 🌐 **Live Website:** https://aadhi2910.github.io/road-journals/
 
+📱 **Mobile ride view (Coffee, Coast & Curves):** https://aadhi2910.github.io/road-journals/trips/coffee-coast-curves/mobile.html
+
 ---
 
 ## ✨ Project Highlights
 
 - **Independent trip themes** – Every trip has its own visual identity and stylesheet.
+- **Mobile ride companion** – Phone-first field view for journal, desk, and maps (same trip data and localStorage as the desktop journal).
 - **Centralized trip registry** – Shared trip data and metadata are maintained in one place.
 - **Interactive planning tools** – Shared JavaScript handles trip rendering and planning functionality.
 - **Local-first storage** – Planning data stays in the visitor's browser.
@@ -35,12 +38,15 @@ road-journals/
 │   │   └── trips.js            # Shared trip data and registry
 │   │
 │   └── js/
-│       └── app.js              # Shared rendering and planning logic
+│       ├── app.js              # Desktop journal rendering and planning
+│       └── mobile-app.js       # Mobile ride companion logic
 │
 ├── trips/
 │   └── coffee-coast-curves/
-│       ├── index.html          # Trip journal page
-│       └── theme.css           # Trip-specific visual theme
+│       ├── index.html          # Trip journal page (desktop / share)
+│       ├── mobile.html         # Phone ride companion
+│       ├── theme.css           # Trip journal visual theme
+│       └── mobile.css          # Mobile ride view styles
 │
 └── README.md
 ```
@@ -52,9 +58,12 @@ road-journals/
 | `index.html` | Homepage, trip archive and navigation |
 | `home.css` | Homepage-only styling |
 | `trips.js` | Trip metadata, itinerary data and registry |
-| `app.js` | Shared rendering and planning functionality |
-| `trips/<slug>/index.html` | Individual trip page |
-| `trips/<slug>/theme.css` | Independent trip styling |
+| `app.js` | Desktop journal rendering and planning |
+| `mobile-app.js` | Mobile ride companion (shares storage keys with `app.js`) |
+| `trips/<slug>/index.html` | Individual trip journal page |
+| `trips/<slug>/mobile.html` | Phone ride companion for that trip |
+| `trips/<slug>/theme.css` | Independent trip journal styling |
+| `trips/<slug>/mobile.css` | Mobile companion styling |
 
 **Design principle:** Keep presentation independent and functionality shared.
 
@@ -95,6 +104,7 @@ Open the website:
 |---|---|
 | Homepage | http://localhost:8000/ |
 | Coffee, Coast & Curves | http://localhost:8000/trips/coffee-coast-curves/ |
+| Mobile ride view | http://localhost:8000/trips/coffee-coast-curves/mobile.html |
 
 **Important:** Always serve the repository root. Individual trip pages load shared assets using relative paths, so opening HTML files directly with `file://` may not work correctly.
 
@@ -223,6 +233,7 @@ No build command or deployment pipeline is required.
 |---|---|
 | Road Journals | https://aadhi2910.github.io/road-journals/ |
 | Coffee, Coast & Curves | https://aadhi2910.github.io/road-journals/trips/coffee-coast-curves/ |
+| Mobile ride view | https://aadhi2910.github.io/road-journals/trips/coffee-coast-curves/mobile.html |
 
 New trips become accessible through GitHub Pages once their files are committed and pushed.
 
