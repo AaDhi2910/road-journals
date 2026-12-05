@@ -400,6 +400,25 @@ main {
   transform: translate(4px, -4px);
 }
 
+.trip-mobile-link {
+  margin: 0;
+  padding: 0 1.1rem 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.trip-mobile-link a {
+  font: 600 0.72rem/1.3 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--signal);
+  text-decoration: none;
+}
+
+.trip-mobile-link a:hover,
+.trip-mobile-link a:focus-visible {
+  text-decoration: underline;
+}
+
 footer {
   width: var(--page);
   margin: auto;
