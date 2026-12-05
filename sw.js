@@ -1,5 +1,5 @@
 /* Road Journals — offline cache (GitHub Pages + local) */
-const CACHE = "road-journals-v1";
+const CACHE = "road-journals-v3";
 const BASE = new URL(".", self.location.href).pathname.replace(/\/?$/, "/");
 
 const PRECACHE = [
@@ -8,6 +8,7 @@ const PRECACHE = [
   "manifest.webmanifest",
   "assets/css/home.css",
   "assets/js/app.js",
+  "assets/js/mobile-app.js",
   "assets/js/enhance.js",
   "assets/js/pwa.js",
   "assets/data/trips.js",
@@ -17,7 +18,9 @@ const PRECACHE = [
   "assets/icons/favicon-32.png",
   "trips/coffee-coast-curves/",
   "trips/coffee-coast-curves/index.html",
-  "trips/coffee-coast-curves/theme.css"
+  "trips/coffee-coast-curves/mobile.html",
+  "trips/coffee-coast-curves/theme.css",
+  "trips/coffee-coast-curves/mobile.css"
 ].map((path) => `${BASE}${path}`);
 
 self.addEventListener("install", (event) => {
