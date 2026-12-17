@@ -1,133 +1,459 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Road Journals collects thoughtfully planned rides, field notes and practical trip details."
-    />
-    <meta name="theme-color" content="#111310" />
-    <meta property="og:title" content="Road Journals" />
-    <meta
-      property="og:description"
-      content="Routes, field notes and practical details from roads worth remembering."
-    />
-    <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-    <title>Road Journals — Trips by Aadhi</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="assets/css/home.css" />
-  </head>
-  <body id="top">
-    <a class="skip-link" href="#trips">Skip to the trip journals</a>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffee, Coast & Curves</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0b0b0f;--card:#14141a;--card2:#1c1c24;--surface:#22222c;
+  --accent:#e8713a;--gold:#f0c040;--green:#34d399;--blue:#60a5fa;
+  --purple:#a78bfa;--pink:#f472b6;--red:#f87171;
+  --text:#e8e8ec;--dim:#78788a;--faint:#3a3a48;
+  --radius:14px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
 
-    <header class="site-header">
-      <a class="wordmark" href="./" aria-label="Road Journals home">Road Journals</a>
-      <p>Field notes by Aadhi</p>
-    </header>
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(232,113,58,.12),transparent 70%);top:-100px;right:-150px}
+.hero::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(240,192,64,.08),transparent 70%);bottom:-50px;left:-100px}
+.hero>*{position:relative;z-index:1}
+.tag-line{font-size:.75rem;letter-spacing:5px;text-transform:uppercase;color:var(--dim);margin-bottom:1rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:.75rem}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .sub{color:var(--dim);font-size:1.05rem;margin-bottom:2rem}
+.stats-row{display:flex;gap:2.5rem;flex-wrap:wrap;justify-content:center}
+.stat{text-align:center}
+.stat .val{font-size:2.2rem;font-weight:800;color:var(--accent)}
+.stat .lbl{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.scroll-hint{position:absolute;bottom:2rem;color:var(--faint);font-size:.8rem;animation:float 2.5s ease-in-out infinite;cursor:pointer}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
-    <main>
-      <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">Routes worth remembering</p>
-        <h1 id="page-title">Stories from<br />the <em>long road.</em></h1>
-        <p class="intro-copy">
-          A growing collection of rides, careful plans and the small details found between departure
-          and home.
-        </p>
-      </section>
+.nav{position:sticky;top:0;z-index:100;background:rgba(11,11,15,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--faint);padding:.6rem 1rem;display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.pill{padding:.45rem .9rem;border-radius:99px;font-size:.72rem;font-weight:600;cursor:pointer;white-space:nowrap;border:1px solid var(--faint);background:transparent;color:var(--dim);transition:all .25s}
+.pill:hover{border-color:var(--accent);color:var(--text)}
+.pill.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 
-      <section class="trips" id="trips" aria-labelledby="trips-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Journal index</p>
-            <h2 id="trips-title">Choose a journey</h2>
-          </div>
-          <p>One road at a time.</p>
-        </div>
+.map-wrap{padding:1rem}
+.map-tabs{display:flex;gap:.4rem;margin-bottom:.6rem;flex-wrap:wrap}
+.mt{padding:.35rem .8rem;border-radius:99px;font-size:.68rem;font-weight:600;cursor:pointer;border:1px solid var(--faint);background:transparent;color:var(--dim);transition:all .25s}
+.mt:hover{border-color:var(--accent);color:var(--text)}
+.mt.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.map-frame{border-radius:var(--radius);border:1px solid var(--faint);overflow:hidden}
+.map-frame iframe{width:100%;height:420px;border:none;display:block}
 
-        <div class="trip-list">
-          <article class="trip-card is-live">
-            <a class="trip-link" href="trips/coffee-coast-curves/">
-              <div class="trip-number" aria-hidden="true">01</div>
-              <div class="trip-copy">
-                <div class="trip-topline">
-                  <p class="trip-route">Chennai → Karnataka → Chennai</p>
-                  <span class="status-pill is-progress">In progress</span>
-                </div>
-                <h3>Coffee, Coast & Curves</h3>
-                <p>
-                  Eight days through coffee country, coastal roads and the folds of the Western
-                  Ghats.
-                </p>
-                <dl class="trip-meta">
-                  <div>
-                    <dt>Dates</dt>
-                    <dd>Dec 25–Jan 1</dd>
-                  </div>
-                  <div>
-                    <dt>Distance</dt>
-                    <dd>1,720 km</dd>
-                  </div>
-                  <div>
-                    <dt>Duration</dt>
-                    <dd>8 days</dd>
-                  </div>
-                </dl>
-              </div>
-              <span class="trip-arrow" aria-hidden="true">↗</span>
-            </a>
-            <p class="trip-mobile-link">
-              <a href="trips/coffee-coast-curves/mobile.html">Open mobile ride view</a>
-            </p>
-          </article>
+.days{max-width:860px;margin:0 auto;padding:1rem}
+.day{background:var(--card);border-radius:var(--radius);margin-bottom:1rem;border:1px solid var(--faint);overflow:hidden;scroll-margin-top:60px;transition:border-color .3s}
+.day:hover{border-color:rgba(232,113,58,.3)}
+.day-top{padding:1rem 1.25rem;display:flex;align-items:center;gap:1rem;cursor:pointer;user-select:none}
+.day-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;color:#fff;flex-shrink:0}
+.day-info{flex:1;min-width:0}
+.day-info h3{font-size:1rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day-info .meta{font-size:.75rem;color:var(--dim);margin-top:1px;display:flex;gap:1rem;flex-wrap:wrap}
+.day-tag{font-size:.6rem;padding:3px 8px;border-radius:99px;font-weight:600;white-space:nowrap;flex-shrink:0}
+.chev{color:var(--dim);transition:transform .3s;font-size:.9rem;flex-shrink:0}
+.day.open .chev{transform:rotate(180deg)}
+.day-body{padding:0 1.25rem 1.25rem;display:none}
+.day.open .day-body{display:block}
 
-          <article class="trip-card is-coming" aria-label="Coming soon trip">
-            <div class="trip-link trip-soon">
-              <div class="trip-number" aria-hidden="true">02</div>
-              <div class="trip-copy">
-                <div class="trip-topline">
-                  <p class="trip-route">Plains → Himalaya → High passes</p>
-                  <span class="status-pill is-soon">Coming soon</span>
-                </div>
-                <h3>Snowline Summer</h3>
-                <p>
-                  A mid-year ride into the cold north—thin air, glacier light, and long days above
-                  the treeline when the mountain roads finally open.
-                </p>
-                <dl class="trip-meta">
-                  <div>
-                    <dt>Season</dt>
-                    <dd>Summer 2027</dd>
-                  </div>
-                  <div>
-                    <dt>Climate</dt>
-                    <dd>Cold & high</dd>
-                  </div>
-                  <div>
-                    <dt>Status</dt>
-                    <dd>Scouting</dd>
-                  </div>
-                </dl>
-              </div>
-              <span class="trip-arrow" aria-hidden="true">✦</span>
-            </div>
-          </article>
-        </div>
-      </section>
-    </main>
+.route-bar{display:flex;align-items:center;gap:.35rem;padding:.6rem .8rem;background:var(--card2);border-radius:10px;margin-bottom:1rem;overflow-x:auto;scrollbar-width:none;flex-wrap:wrap}
+.route-bar::-webkit-scrollbar{display:none}
+.rb-dot{padding:3px 10px;border-radius:99px;font-size:.7rem;font-weight:600;white-space:nowrap}
+.rb-arr{color:var(--faint);font-size:.6rem}
 
-    <footer>
-      <p class="footer-title">Road Journals</p>
-      <p>Planned & built by Aadhi</p>
-      <a href="#top">Back to the beginning ↑</a>
-    </footer>
-    <script src="assets/js/pwa.js?v=pwa1"></script>
-  </body>
+.sched{margin-bottom:1rem}
+.sched-title{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:.5rem;padding-bottom:.35rem;border-bottom:1px solid var(--faint)}
+.si{display:flex;gap:.75rem;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.03)}
+.si:last-child{border:none}
+.si-time{color:var(--gold);font-weight:700;font-size:.8rem;min-width:48px;font-variant-numeric:tabular-nums}
+.si-what{flex:1;font-size:.85rem;color:var(--text)}
+.si-tag{font-size:.58rem;padding:2px 6px;border-radius:99px;font-weight:600;margin-left:5px;vertical-align:middle}
+.t-food{background:rgba(240,192,64,.12);color:var(--gold)}
+.t-ride{background:rgba(52,211,153,.12);color:var(--green)}
+.t-act{background:rgba(167,139,250,.12);color:var(--purple)}
+.t-stay{background:rgba(244,114,182,.12);color:var(--pink)}
+
+.food-box{padding:.8rem;background:var(--card2);border-radius:10px;margin-bottom:1rem}
+.food-box h4{font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.food-item{font-size:.8rem;color:var(--dim);padding:1px 0}
+
+.stay-box{padding:.8rem;background:linear-gradient(135deg,rgba(232,113,58,.06),rgba(240,192,64,.03));border-radius:10px;border:1px solid rgba(232,113,58,.15);margin-bottom:1rem}
+.stay-box h4{font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+.stay-name{font-size:.9rem;font-weight:600}
+.stay-addr{font-size:.75rem;color:var(--dim)}
+.stay-status{display:inline-block;margin-top:.4rem;font-size:.65rem;padding:2px 8px;border-radius:99px;font-weight:600}
+.booked{background:rgba(52,211,153,.15);color:var(--green)}
+.pending{background:rgba(248,113,113,.15);color:var(--red)}
+
+.note-box{padding:.6rem .8rem;background:var(--card2);border-radius:10px;margin-bottom:1rem;font-size:.8rem;color:var(--dim);border-left:3px solid var(--accent)}
+
+.gmap{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;background:rgba(96,165,250,.1);color:var(--blue);border-radius:10px;font-size:.8rem;font-weight:600;text-decoration:none;transition:all .2s}
+.gmap:hover{background:rgba(96,165,250,.2);transform:translateY(-1px)}
+
+.sec{max-width:860px;margin:0 auto;padding:2rem 1rem}
+.sec h2{font-size:1.5rem;font-weight:800;margin-bottom:1.25rem}
+.sec h2 span{background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.trk-bar{height:6px;border-radius:99px;background:var(--card2);margin:.75rem 0;overflow:hidden}
+.trk-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .5s}
+.trk-lbl{font-size:.8rem;color:var(--dim);text-align:right}
+.trk-list{margin-top:.75rem}
+.trk-item{padding:.35rem 0;font-size:.82rem;display:flex;align-items:center;gap:.5rem}
+
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media(max-width:600px){.calc-grid{grid-template-columns:1fr}}
+.calc-field label{display:block;font-size:.72rem;color:var(--dim);margin-bottom:3px;letter-spacing:.5px}
+.calc-field input,.calc-field select{width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--faint);background:var(--card);color:var(--text);font-size:.85rem}
+.calc-out{margin-top:1.25rem;padding:1rem;background:var(--card2);border-radius:12px;border:1px solid var(--faint)}
+.calc-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;text-align:center;margin-bottom:.75rem}
+.calc-cols .cv{font-size:1.15rem;font-weight:700}
+.calc-cols .cl{font-size:.62rem;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+.calc-total{font-size:1.8rem;font-weight:800;color:var(--accent)}
+.calc-pp{font-size:.95rem;color:var(--gold);margin-top:.15rem}
+
+.ck{list-style:none}
+.ck li{padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.03);display:flex;align-items:center;gap:.6rem;font-size:.85rem}
+.ck input[type=checkbox]{accent-color:var(--green);width:16px;height:16px;flex-shrink:0}
+.ck li.done .ct{text-decoration:line-through;color:var(--dim)}
+
+.wa{padding:1rem;background:var(--card);border-radius:var(--radius);border:1px solid var(--faint);white-space:pre-wrap;font-size:.8rem;line-height:1.7;color:var(--dim)}
+.cbtn{margin-top:.6rem;padding:.5rem 1.2rem;border-radius:99px;border:none;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;font-size:.8rem;transition:all .25s}
+.cbtn:hover{transform:scale(1.04);box-shadow:0 4px 16px rgba(232,113,58,.3)}
+
+footer{text-align:center;padding:2.5rem 1rem;color:var(--faint);font-size:.7rem;letter-spacing:1px}
+
+@media(max-width:600px){
+  .stats-row{gap:1.5rem}
+  .stat .val{font-size:1.6rem}
+  .day-top{padding:.8rem 1rem}
+  .day-body{padding:0 1rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <p class="tag-line">Dec 25 → Jan 1 · 4 Riders</p>
+  <h1><span>Coffee, Coast</span><br>& Curves</h1>
+  <p class="sub">🎄 Christmas ride out → 🎆 NYE in Bengaluru</p>
+  <div class="stats-row">
+    <div class="stat"><div class="val">1,635</div><div class="lbl">Kilometres</div></div>
+    <div class="stat"><div class="val">8</div><div class="lbl">Days</div></div>
+    <div class="stat"><div class="val">4</div><div class="lbl">Riders</div></div>
+    <div class="stat"><div class="val">2</div><div class="lbl">Ghats</div></div>
+  </div>
+  <div class="scroll-hint" onclick="document.getElementById('map-sec').scrollIntoView({behavior:'smooth'})">↓ scroll to explore</div>
+</section>
+
+<nav class="nav" id="nav"></nav>
+
+<section class="map-wrap" id="map-sec">
+  <div class="map-tabs" id="mTabs"></div>
+  <div class="map-frame" id="mFrame"></div>
+</section>
+
+<div class="days" id="dayCards"></div>
+
+<section class="sec" id="bookSec">
+  <h2><span>Booking Tracker</span></h2>
+  <div class="trk-lbl" id="trkLbl"></div>
+  <div class="trk-bar"><div class="trk-fill" id="trkFill"></div></div>
+  <div class="trk-list" id="trkList"></div>
+</section>
+
+<section class="sec" id="calcSec">
+  <h2><span>Fuel & Budget</span></h2>
+  <div class="calc-grid">
+    <div class="calc-field"><label>Bike preset</label><select id="cPre" onchange="cPre()"><option value="">Custom</option><option value="21">Duke 390 (~21)</option><option value="21">Ninja 300 (~21)</option><option value="28">TVS RR 310 (~28)</option><option value="35">Himalayan (~35)</option><option value="40" selected>Honda CB350 (~40)</option></select></div>
+    <div class="calc-field"><label>Mileage (km/l)</label><input type="number" id="cMil" value="40" oninput="calc()"></div>
+    <div class="calc-field"><label>Petrol (₹/l)</label><input type="number" id="cPet" value="102" oninput="calc()"></div>
+    <div class="calc-field"><label>Riders</label><input type="number" id="cR" value="4" min="1" oninput="calc()"></div>
+    <div class="calc-field"><label>Bikes</label><input type="number" id="cB" value="4" min="1" oninput="calc()"></div>
+    <div class="calc-field"><label>Room budget (total trip/person) ₹</label><input type="number" id="cS" value="5000" oninput="calc()"></div>
+    <div class="calc-field"><label>Food/day/person (₹)</label><input type="number" id="cF" value="800" oninput="calc()"></div>
+  </div>
+  <div class="calc-out" id="cOut"></div>
+</section>
+
+<section class="sec" id="ckSec">
+  <h2><span>Packing List</span></h2>
+  <ul class="ck" id="ckList"></ul>
+</section>
+
+<section class="sec" id="waSec">
+  <h2><span>WhatsApp</span></h2>
+  <div class="wa" id="waBox"></div>
+  <button class="cbtn" onclick="cpWA()">📋 Copy</button>
+</section>
+
+<footer>Coffee, Coast & Curves · Dec 25 – Jan 1 · 4 Riders 🏍️</footer>
+
+<script>
+const D=[
+{day:1,dt:"Fri Dec 25",title:"Chennai → Bengaluru",tag:"🎄 Christmas",km:345,hrs:"~6h",color:"#e8713a",
+ route:["Chennai","Ambur","Krishnagiri","Kolar","Bengaluru"],
+ onway:[
+  {t:"05:00",w:"Start from Chennai",g:"ride"},
+  {t:"07:30",w:"Ambur – Star Biryani, mutton biryani / parotta breakfast",g:"food"},
+  {t:"09:00",w:"Krishnagiri – filter coffee + banana chips",g:"food"},
+  {t:"10:00",w:"Kolar – fuel stop",g:"ride"},
+  {t:"11:30",w:"Reach Bengaluru, check in",g:"stay"}
+ ],
+ after:[
+  {t:"12:00",w:"Rest, freshen up, lunch near hotel",g:"food"},
+  {t:"15:00",w:"Nap / chill",g:"act"},
+  {t:"18:00",w:"Church Street lights, Brigade Road walk",g:"act"},
+  {t:"20:00",w:"Dinner – Koramangala / Indiranagar",g:"food"},
+  {t:"22:00",w:"Early sleep",g:"stay"}
+ ],
+ food:["Ambur – Star Biryani (mutton biryani)","Krishnagiri – filter coffee","Bengaluru – Koramangala dinner"],
+ stay:{name:"Loop by Zolo",addr:"Silk Board, Bengaluru",ok:true},
+ note:"Start early 5 AM to beat Chennai traffic. Easy highway ride.",
+ gmap:"https://www.google.com/maps/dir/Chennai/Ambur,+Tamil+Nadu/Krishnagiri,+Tamil+Nadu/Bengaluru"
+},
+{day:2,dt:"Sat Dec 26",title:"Bengaluru → Madikeri",tag:"Coorg Entry",km:260,hrs:"~6h",color:"#f0c040",
+ route:["Bengaluru","Kunigal","Channarayapatna","Holenarasipura","Kushalnagar","Madikeri"],
+ onway:[
+  {t:"08:30",w:"Start ride – Outer Ring Road to NH 75",g:"ride"},
+  {t:"09:30",w:"Kunigal – fuel + filter coffee",g:"food"},
+  {t:"10:30",w:"Channarayapatna – Maddur Vade at highway stop",g:"food"},
+  {t:"11:30",w:"Holenarasipura – tea break, farmland roads",g:"food"},
+  {t:"12:30",w:"Kushalnagar – Bylakuppe Tibetan monastery + momos lunch",g:"food"},
+  {t:"14:00",w:"Kaveri bridge – photo stop",g:"act"},
+  {t:"14:30",w:"Ghat climb to Madikeri (30 km scenic)",g:"ride"},
+  {t:"15:00",w:"Reach Madikeri, check in",g:"stay"}
+ ],
+ after:[
+  {t:"15:30",w:"Freshen up, chai at homestay",g:"food"},
+  {t:"17:00",w:"Raja's Seat – sunset viewpoint",g:"act"},
+  {t:"18:00",w:"Madikeri town walk – market, spice shops",g:"act"},
+  {t:"20:00",w:"Dinner – Coorg chicken curry, akki roti, kadambuttu",g:"food"},
+  {t:"21:30",w:"Plan Day 3, early sleep",g:"stay"}
+ ],
+ food:["Kunigal – filter coffee","Channarayapatna – Maddur Vade","Bylakuppe – momos & thukpa","Madikeri – Coorg chicken curry"],
+ stay:{name:"Airbnb",addr:"Madikeri, Coorg",ok:true},
+ note:"Via NH 75 – open four-lane highway + scenic state roads. Avoids NH 275 closure (till Jan 2).",
+ gmap:"https://www.google.com/maps/dir/Bengaluru/Kunigal,+Karnataka/Channarayapatna,+Karnataka/Kushalnagar,+Karnataka/Madikeri,+Karnataka"
+},
+{day:3,dt:"Sun Dec 27",title:"Coorg Explorer",tag:"No Luggage",km:80,hrs:"~2h riding",color:"#34d399",
+ route:["Madikeri","Kushalnagar","Dubare","Madikeri","Mandalpatti"],
+ onway:[
+  {t:"08:30",w:"Breakfast done, start ride",g:"ride"},
+  {t:"09:15",w:"Dubare – river rafting on Kaveri (~45 min, optional)",g:"act"},
+  {t:"10:30",w:"Chill by the river / chai",g:"food"},
+  {t:"11:30",w:"Kushalnagar – lunch (Coorg chicken curry, kadambuttu)",g:"food"}
+ ],
+ after:[
+  {t:"12:30",w:"Ride back to Madikeri (30 km)",g:"ride"},
+  {t:"13:00",w:"Rest, nap, chai at Airbnb",g:"stay"},
+  {t:"15:00",w:"Free time – coffee estate walk / spice shopping",g:"act"},
+  {t:"16:00",w:"Ride to Mandalpatti base (25 km)",g:"ride"},
+  {t:"16:15",w:"Mandalpatti jeep ride (₹3-4K/jeep, fits 4)",g:"act"},
+  {t:"16:45",w:"Mandalpatti top – golden hour sunset above clouds 🌅",g:"act"},
+  {t:"17:30",w:"Jeep down, ride back to Madikeri",g:"ride"},
+  {t:"19:00",w:"Freshen up",g:"stay"},
+  {t:"20:00",w:"Bonfire + dinner at homestay",g:"food"},
+  {t:"21:30",w:"Pack for Mangaluru tomorrow",g:"stay"}
+ ],
+ food:["Homestay breakfast","Kushalnagar – Coorg cuisine lunch","Homestay bonfire dinner"],
+ stay:{name:"Airbnb",addr:"Madikeri (same room)",ok:true},
+ note:"Rafting optional – depends on water flow. Mandalpatti sunset is the highlight!",
+ gmap:"https://www.google.com/maps/dir/Madikeri/Dubare+Elephant+Camp/Kushalnagar/Madikeri/Mandalpatti+Viewpoint/Madikeri"
+},
+{day:4,dt:"Mon Dec 28",title:"Madikeri → Mangaluru",tag:"🛣️ Sampaje Ghat",km:140,hrs:"~4h",color:"#60a5fa",
+ route:["Madikeri","Sampaje","Sullia","Subrahmanya","Bantwal","Mangaluru"],
+ onway:[
+  {t:"09:00",w:"Breakfast, checkout, start ride",g:"ride"},
+  {t:"09:30",w:"Sampaje Ghat – 30 km hairpins, dense forest",g:"ride"},
+  {t:"10:00",w:"Viewpoint stops – valley views, photos, reels",g:"act"},
+  {t:"10:45",w:"Sampaje village – chai at roadside shop",g:"food"},
+  {t:"11:15",w:"Sullia – filter coffee + banana chips",g:"food"},
+  {t:"11:45",w:"Subrahmanya – temple town (drive-by or quick stop)",g:"act"},
+  {t:"12:15",w:"Uppinangady – river crossing, scenic bridge",g:"act"},
+  {t:"12:45",w:"Bantwal – Netravathi river photo stop",g:"act"},
+  {t:"13:15",w:"Reach Mangaluru, check in",g:"stay"}
+ ],
+ after:[
+  {t:"13:30",w:"Seafood lunch – fish thali, chicken ghee roast",g:"food"},
+  {t:"15:00",w:"Rest at Livstel",g:"stay"},
+  {t:"17:00",w:"Panambur Beach – sunset 🌅",g:"act"},
+  {t:"19:30",w:"Dinner nearby, back to hotel",g:"food"}
+ ],
+ food:["Sampaje – roadside chai","Sullia – filter coffee + banana chips","Mangaluru – fish thali, chicken ghee roast, neer dosa"],
+ stay:{name:"Livstel",addr:"Mangaluru",ok:true},
+ note:"Take it slow on Sampaje – stop at every viewpoint. The ghat is the ride!",
+ gmap:"https://www.google.com/maps/dir/Madikeri/Sampaje+Ghat/Sullia,+Karnataka/Bantwal,+Karnataka/Mangaluru"
+},
+{day:5,dt:"Tue Dec 29",title:"Mangaluru → Sakleshpur",tag:"🛣️ Charmadi Ghat",km:185,hrs:"~4.5h",color:"#a78bfa",
+ route:["Mangaluru","Ujire","Charmadi Ghat","Mudigere","Halekote"],
+ onway:[
+  {t:"08:30",w:"Start ride from Mangaluru",g:"ride"},
+  {t:"09:30",w:"Ujire – breakfast (idli vada, filter coffee)",g:"food"},
+  {t:"10:15",w:"Charmadi Ghat starts – 40 km, 30+ hairpins",g:"ride"},
+  {t:"10:45",w:"Viewpoint stops – misty valleys, waterfalls",g:"act"},
+  {t:"11:15",w:"Charmadi peak – best views, hairpin photo ops",g:"act"},
+  {t:"12:00",w:"Mudigere – exit ghat, lunch (local meals)",g:"food"},
+  {t:"13:30",w:"Halekote – reach Slomo, check in",g:"stay"}
+ ],
+ after:[
+  {t:"14:00",w:"Rest, chai at Slomo",g:"food"},
+  {t:"16:00",w:"Coffee estate walk around Halekote",g:"act"},
+  {t:"18:00",w:"Sunset from estate",g:"act"},
+  {t:"20:00",w:"Dinner at Slomo",g:"food"},
+  {t:"21:00",w:"Bonfire, stargazing – no city lights",g:"stay"}
+ ],
+ food:["Ujire – idli vada, filter coffee","Mudigere – local meals","Slomo – homestay dinner"],
+ stay:{name:"Slomo",addr:"Halekote, Karnataka 577132",ok:true},
+ note:"Slomo is 5 km from Mudigere – you reach right after exiting Charmadi Ghat!",
+ gmap:"https://www.google.com/maps/dir/Mangaluru/Ujire,+Karnataka/Charmadi+Ghat/Mudigere,+Karnataka"
+},
+{day:6,dt:"Wed Dec 30",title:"Halekote → Chikmagalur",tag:"☕ Coffee Country",km:35,hrs:"~1h",color:"#f472b6",
+ route:["Halekote","Mudigere","Devaramane","Chikmagalur"],
+ onway:[
+  {t:"08:30",w:"Breakfast at Slomo, checkout",g:"food"},
+  {t:"09:00",w:"Mudigere town – chai, fuel (5 km)",g:"food"},
+  {t:"09:30",w:"Devaramane viewpoint – Western Ghats panorama",g:"act"},
+  {t:"10:15",w:"Ride to Chikmagalur – coffee estate road",g:"ride"},
+  {t:"11:00",w:"Reach Chikmagalur, check in at Niruttara",g:"stay"}
+ ],
+ after:[
+  {t:"11:30",w:"Lunch – Siri Cafe or local hotel (Malnad meals)",g:"food"},
+  {t:"13:00",w:"Rest at Niruttara, nap",g:"stay"},
+  {t:"15:00",w:"Hirekolale Lake – peaceful lake, mountain backdrop",g:"act"},
+  {t:"16:00",w:"Mullayanagiri Peak – 20 km ride, 300 steps to top",g:"act"},
+  {t:"17:00",w:"Mullayanagiri top – sunset above the clouds 🌅",g:"act"},
+  {t:"17:45",w:"Ride down to Chikmagalur",g:"ride"},
+  {t:"18:30",w:"Town market – buy fresh coffee beans (souvenirs)",g:"act"},
+  {t:"20:00",w:"Dinner at Niruttara – chicken ghee roast, neer dosa",g:"food"},
+  {t:"21:30",w:"Pre-NYE bonfire, chill",g:"stay"}
+ ],
+ food:["Slomo breakfast","Mudigere chai","Siri Cafe lunch","Niruttara – Malnad dinner"],
+ stay:{name:"Niruttara Homestay",addr:"Chikkamagaluru, Karnataka 577131",ok:true},
+ note:"Shortest ride day – only 35 km! Mullayanagiri sunset is the highlight.",
+ gmap:"https://www.google.com/maps/dir/Mudigere,+Karnataka/Chikkamagaluru,+Karnataka/Mullayanagiri"
+},
+{day:7,dt:"Thu Dec 31",title:"Chikmagalur → Bengaluru",tag:"🎆 NYE",km:245,hrs:"~5.5h",color:"#f87171",
+ route:["Chikmagalur","Hassan","Channarayapatna","Kunigal","Bengaluru"],
+ onway:[
+  {t:"08:30",w:"Breakfast at Niruttara, checkout",g:"food"},
+  {t:"09:00",w:"Start ride to Bengaluru",g:"ride"},
+  {t:"11:00",w:"Hassan – lunch (local dosa, meals)",g:"food"},
+  {t:"13:00",w:"Channarayapatna – fuel + tea",g:"food"},
+  {t:"14:30",w:"Kunigal – last tea break",g:"food"},
+  {t:"16:00",w:"Reach Bengaluru, check in",g:"stay"}
+ ],
+ after:[
+  {t:"16:30",w:"Freshen up, rest, get ready for NYE",g:"stay"},
+  {t:"19:00",w:"NYE dinner – Indiranagar / Koramangala / Church St",g:"food"},
+  {t:"21:00",w:"Rooftop bars, pubs",g:"act"},
+  {t:"00:00",w:"🎆 HAPPY NEW YEAR!",g:"act"}
+ ],
+ food:["Niruttara breakfast","Hassan – local meals","Bengaluru – NYE dinner out"],
+ stay:{name:"Loop by Zolo",addr:"Silk Board, Bengaluru",ok:true},
+ note:"No riding tonight! Cabs only after NYE 🚕🍻",
+ gmap:"https://www.google.com/maps/dir/Chikkamagaluru/Hassan,+Karnataka/Kunigal,+Karnataka/Bengaluru"
+},
+{day:8,dt:"Fri Jan 1",title:"Bengaluru → Chennai",tag:"🏠 Home",km:345,hrs:"~6h",color:"#78788a",
+ route:["Bengaluru","Krishnagiri","Ambur","Chennai"],
+ onway:[
+  {t:"09:00",w:"Late start – hangover recovery 😄",g:"ride"},
+  {t:"11:00",w:"Krishnagiri – brunch (filter coffee + dosa)",g:"food"},
+  {t:"13:00",w:"Ambur – mutton biryani, last meal of the trip",g:"food"},
+  {t:"15:30",w:"Chennai – 🏠 Home!",g:"stay"}
+ ],
+ after:[],
+ food:["Krishnagiri – brunch","Ambur – mutton biryani"],
+ stay:{name:"Home 🏠",addr:"Chennai",ok:true},
+ note:"Easy ride home. Sleep when you get there 😴",
+ gmap:"https://www.google.com/maps/dir/Bengaluru/Krishnagiri,+Tamil+Nadu/Ambur,+Tamil+Nadu/Chennai"
+}
+];
+
+const MAPS=[
+  {l:"Full Trip",s:"https://www.google.com/maps/embed?pb=!1m58!1m12!1m3!1d3800000!2d77.5!3d12.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m43!3e0!4m5!1s0x3a5265ea4f7d3361%3A0x6e61a70b6571e!2sChennai!3m2!1d13.0826802!2d80.2707184!4m5!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru!3m2!1d12.9715987!2d77.5945627!4m5!1s0x3ba4982b720be1c7%3A0x480de89b82498710!2sMadikeri!3m2!1d12.4209!2d75.7382!4m5!1s0x3ba35f26a9e6975f%3A0xa44087e28d16a!2sMangaluru!3m2!1d12.9141!2d74.856!4m5!1s0x3bae4575993fe3a1%3A0x1e6e45e68eadae7c!2sChikkamagaluru!3m2!1d13.3161!2d75.7720!4m5!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru!3m2!1d12.9715987!2d77.5945627!4m5!1s0x3a5265ea4f7d3361%3A0x6e61a70b6571e!2sChennai!3m2!1d13.0826802!2d80.2707184!5e0!3m2!1sen!2sin!4v1"},
+  {l:"D1 CHE→BLR",s:"https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d500000!2d78.9!3d13.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x3a5265ea4f7d3361%3A0x6e61a70b6571e!2sChennai!3m2!1d13.0826802!2d80.2707184!4m5!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru!3m2!1d12.9715987!2d77.5945627!5e0!3m2!1sen!2sin!4v1"},
+  {l:"D2 BLR→MDK",s:"https://www.google.com/maps/embed?pb=!1m34!1m12!1m3!1d400000!2d76.5!3d12.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m19!3e0!4m5!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru!3m2!1d12.9715987!2d77.5945627!4m5!1s0x3ba5398065640531%3A0x8e498d4696c1a3c8!2sBylakuppe!3m2!1d12.0944!2d76.3867!4m5!1s0x3ba4982b720be1c7%3A0x480de89b82498710!2sMadikeri!3m2!1d12.4209!2d75.7382!5e0!3m2!1sen!2sin!4v1"},
+  {l:"D3 Coorg",s:"https://www.google.com/maps/embed?pb=!1m34!1m12!1m3!1d100000!2d75.75!3d12.42!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m19!3e0!4m5!1s0x3ba4982b720be1c7%3A0x480de89b82498710!2sMadikeri!3m2!1d12.4209!2d75.7382!4m5!1s0x3ba4933e8c99b041%3A0x2e18a65d12527e82!2sMandalpatti+Viewpoint!3m2!1d12.3833!2d75.6505!4m5!1s0x3ba503e1a1424b35%3A0xe5a3e7a158cf7cae!2sDubare+Elephant+Camp!3m2!1d12.4537!2d75.9709!5e0!3m2!1sen!2sin!4v1"},
+  {l:"D4 Sampaje",s:"https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d200000!2d75.3!3d12.65!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x3ba4982b720be1c7%3A0x480de89b82498710!2sMadikeri!3m2!1d12.4209!2d75.7382!4m5!1s0x3ba35f26a9e6975f%3A0xa44087e28d16a!2sMangaluru!3m2!1d12.9141!2d74.856!5e0!3m2!1sen!2sin!4v1"},
+  {l:"D5 Charmadi",s:"https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d200000!2d75.3!3d12.95!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x3ba35f26a9e6975f%3A0xa44087e28d16a!2sMangaluru!3m2!1d12.9141!2d74.856!4m5!1s0x3baf30d0f7c8419d%3A0x68e17f39effc7!2sSakleshpur!3m2!1d12.9405!2d75.7847!5e0!3m2!1sen!2sin!4v1"},
+  {l:"D6 CKM",s:"https://www.google.com/maps/embed?pb=!1m34!1m12!1m3!1d150000!2d75.75!3d13.1!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m19!3e0!4m5!1s0x3baf30d0f7c8419d%3A0x68e17f39effc7!2sSakleshpur!3m2!1d12.9405!2d75.7847!4m5!1s0x3baf2e4fc97a8639%3A0xbff3b2f789e4a68c!2sManjarabad+Fort!3m2!1d12.9221!2d75.7682!4m5!1s0x3bae4575993fe3a1%3A0x1e6e45e68eadae7c!2sChikkamagaluru!3m2!1d13.3161!2d75.7720!5e0!3m2!1sen!2sin!4v1"},
+  {l:"D7 NYE",s:"https://www.google.com/maps/embed?pb=!1m40!1m12!1m3!1d300000!2d76.4!3d13.1!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m25!3e0!4m5!1s0x3bae4575993fe3a1%3A0x1e6e45e68eadae7c!2sChikkamagaluru!3m2!1d13.3161!2d75.7720!4m5!1s0x3bae4e4cfae88eef%3A0x374f288085a04f59!2sHassan!3m2!1d13.0068!2d76.0996!4m5!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru!3m2!1d12.9715987!2d77.5945627!5e0!3m2!1sen!2sin!4v1"},
+  {l:"D8 Home",s:"https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d500000!2d78.9!3d13.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru!3m2!1d12.9715987!2d77.5945627!4m5!1s0x3a5265ea4f7d3361%3A0x6e61a70b6571e!2sChennai!3m2!1d13.0826802!2d80.2707184!5e0!3m2!1sen!2sin!4v1"}
+];
+
+// Nav
+const nav=document.getElementById('nav');
+D.forEach((d,i)=>{const p=document.createElement('div');p.className='pill'+(i===0?' on':'');p.textContent='D'+d.day;p.onclick=()=>{document.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));p.classList.add('on');setMap(i+1);document.getElementById('d-'+i).scrollIntoView({behavior:'smooth'});};nav.appendChild(p);});
+
+// Map
+function setMap(i){document.querySelectorAll('.mt').forEach((t,j)=>t.classList.toggle('on',j===i));document.getElementById('mFrame').innerHTML='<iframe src="'+MAPS[i].s+'" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';}
+const mTabs=document.getElementById('mTabs');
+MAPS.forEach((m,i)=>{const t=document.createElement('div');t.className='mt'+(i===0?' on':'');t.textContent=m.l;t.onclick=()=>setMap(i);mTabs.appendChild(t);});
+setMap(0);
+
+// Days
+const TC={food:'t-food',ride:'t-ride',act:'t-act',stay:'t-stay'};
+const dc=document.getElementById('dayCards');
+D.forEach((d,i)=>{
+  const el=document.createElement('div');el.className='day'+(i===0?' open':'');el.id='d-'+i;
+  const dots=d.route.map((r,j)=>'<span class="rb-dot" style="background:'+d.color+'18;color:'+d.color+'">'+r+'</span>'+(j<d.route.length-1?'<span class="rb-arr">→</span>':'')).join('');
+  const sc=(items,title)=>{if(!items.length)return'';let h='<div class="sched"><div class="sched-title">'+title+'</div>';items.forEach(s=>{h+='<div class="si"><span class="si-time">'+s.t+'</span><span class="si-what">'+s.w+'<span class="si-tag '+(TC[s.g]||'t-act')+'">'+s.g+'</span></span></div>';});return h+'</div>';};
+  const fh=d.food.map(f=>'<div class="food-item">• '+f+'</div>').join('');
+  const sh=d.stay?'<div class="stay-box"><h4>🏨 Stay</h4><div class="stay-name">'+d.stay.name+'</div><div class="stay-addr">'+d.stay.addr+'</div><span class="stay-status '+(d.stay.ok?'booked':'pending')+'">'+(d.stay.ok?'✅ Booked':'⚠️ Pending')+'</span></div>':'';
+  el.innerHTML='<div class="day-top" onclick="tog('+i+')"><div class="day-icon" style="background:'+d.color+'">D'+d.day+'</div><div class="day-info"><h3>'+d.title+'</h3><div class="meta"><span>📅 '+d.dt+'</span><span>🛣️ '+d.km+' km</span><span>⏱️ '+d.hrs+'</span></div></div><div class="day-tag" style="background:'+d.color+'18;color:'+d.color+'">'+d.tag+'</div><span class="chev">▾</span></div><div class="day-body"><div class="route-bar">'+dots+'</div>'+sc(d.onway,'🛣️ On the way')+sc(d.after,'📍 After reaching')+'<div class="food-box"><h4>🍽️ Food</h4>'+fh+'</div>'+sh+(d.note?'<div class="note-box">💡 '+d.note+'</div>':'')+'<a class="gmap" href="'+d.gmap+'" target="_blank">🗺️ Google Maps</a></div>';
+  dc.appendChild(el);
+});
+function tog(i){const el=document.getElementById('d-'+i);el.classList.toggle('open');if(el.classList.contains('open')){document.querySelectorAll('.pill').forEach((p,j)=>p.classList.toggle('on',j===i));setMap(i+1);}}
+
+// Tracker
+const BK=[{l:"Bengaluru (Night 1 & 7)",n:"Loop by Zolo",ok:true},{l:"Madikeri (Night 2 & 3)",n:"Airbnb",ok:true},{l:"Mangaluru (Night 4)",n:"Livstel",ok:true},{l:"Sakleshpur (Night 5)",n:"Slomo, Halekote",ok:true},{l:"Chikmagalur (Night 6)",n:"Niruttara Homestay",ok:true},{l:"Dubare Rafting (Dec 27)",n:"Optional",ok:false},{l:"NYE Party (Dec 31)",n:"",ok:false}];
+function updTrk(){const done=BK.filter(b=>b.ok).length,pct=Math.round(done/BK.length*100);document.getElementById('trkFill').style.width=pct+'%';document.getElementById('trkLbl').textContent=done+' / '+BK.length+' ('+pct+'%)';document.getElementById('trkList').innerHTML=BK.map(b=>'<div class="trk-item"><span>'+(b.ok?'✅':'⬜')+'</span><span style="color:'+(b.ok?'var(--green)':'var(--dim)')+'">'+b.l+(b.n?' – '+b.n:'')+'</span></div>').join('');}
+updTrk();
+
+// Calc
+function cPre(){const v=document.getElementById('cPre').value;if(v)document.getElementById('cMil').value=v;calc();}
+function calc(){const mil=+document.getElementById('cMil').value||40,pet=+document.getElementById('cPet').value||102,r=+document.getElementById('cR').value||4,b=+document.getElementById('cB').value||4,s=+document.getElementById('cS').value||5000,f=+document.getElementById('cF').value||800,km=1635,days=8,lit=Math.ceil(km/mil*b),fc=lit*pet,sc=s*r,fd=f*days*r,tot=fc+sc+fd,pp=Math.ceil(tot/r);document.getElementById('cOut').innerHTML='<div class="calc-cols"><div><div class="cv" style="color:var(--accent)">₹'+fc.toLocaleString()+'</div><div class="cl">Fuel ('+lit+'L)</div></div><div><div class="cv" style="color:var(--gold)">₹'+sc.toLocaleString()+'</div><div class="cl">Stay (₹'+s.toLocaleString()+'/head)</div></div><div><div class="cv" style="color:var(--green)">₹'+fd.toLocaleString()+'</div><div class="cl">Food ('+days+'D)</div></div></div><div class="calc-total">₹'+tot.toLocaleString()+'</div><div class="calc-pp">≈ ₹'+pp.toLocaleString()+' per person</div>';}
+calc();
+
+// Checklist
+const CK=["Helmet (ISI) + visor","Riding jacket + knee guards","Riding gloves","Rain coat / poncho","Bungee cords / straps","Tank bag / saddle bag","Phone mount + charger","Power bank (20000mAh)","First aid kit","Toolkit + puncture kit","Spare key","Documents (DL, RC, insurance)","2 T-shirts + 1 shirt","2 shorts / track pants","Underwear + socks","Flip flops","Sunscreen + lip balm","Sunglasses","Torch / headlamp","Bluetooth earpiece","Cash (₹5000+)","UPI backup","Moisturizer","Quick-dry towel"];
+const ckEl=document.getElementById('ckList');let ckS;try{ckS=JSON.parse(localStorage.getItem('ccc_ck')||'{}');}catch(e){ckS={};}
+CK.forEach((c,i)=>{const li=document.createElement('li');if(ckS[i])li.className='done';li.innerHTML='<input type="checkbox" '+(ckS[i]?'checked':'')+' onchange="ckTog('+i+',this)"><span class="ct">'+c+'</span>';ckEl.appendChild(li);});
+function ckTog(i,cb){ckS[i]=cb.checked;cb.closest('li').className=cb.checked?'done':'';localStorage.setItem('ccc_ck',JSON.stringify(ckS));}
+
+// WA
+const waT=`🏍️ *COFFEE, COAST & CURVES* 🏍️
+━━━━━━━━━━━━━━━━━━
+
+📅 Dec 25 (Fri) → Jan 1 (Thu)
+👥 4 Riders · ~1,635 km · 7 Nights
+🛣️ Ghats: Sampaje + Charmadi
+
+*THE ROUTE:*
+Chennai → Bengaluru → Bylakuppe → Madikeri → Sampaje → Mangaluru → Charmadi → Mudigere → Chikmagalur → Hassan → Bengaluru → Chennai
+
+*DAY-WISE:*
+D1 🎄 Chennai → Bengaluru (345 km)
+D2 🏯 Bengaluru → Madikeri via NH75 (260 km)
+D3 ⛰️ Coorg: Rafting + Mandalpatti sunset (80 km)
+D4 🛣️ Madikeri → Mangaluru via Sampaje (140 km)
+D5 🛣️ Mangaluru → Halekote via Charmadi (185 km)
+D6 ☕ Halekote → Chikmagalur + Mullayanagiri sunset (35 km)
+D7 🎆 Chikmagalur → Bengaluru – NYE! (245 km)
+D8 🏠 Bengaluru → Chennai (345 km)
+
+*STAYS (All Booked ✅):*
+🏨 Bengaluru – Loop by Zolo (D1 + D7)
+🏨 Madikeri – Airbnb (D2 + D3)
+🏨 Mangaluru – Livstel (D4)
+🏨 Sakleshpur – Slomo, Halekote (D5)
+🏨 Chikmagalur – Niruttara Homestay (D6)
+
+LFG boys! 🔥`;
+document.getElementById('waBox').textContent=waT;
+function cpWA(){navigator.clipboard.writeText(waT).then(()=>{const b=document.querySelector('.cbtn');b.textContent='✅ Copied!';setTimeout(()=>b.textContent='📋 Copy',2000);});}
+</script>
+</body>
 </html>
