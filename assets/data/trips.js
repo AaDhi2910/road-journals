@@ -226,8 +226,11 @@ const DAYS = [
       { t: "12:00", w: "Mudigere – exit ghat, lunch (local meals)", tag: "food" },
       { t: "13:30", w: "Halekote – reach Slomo, check in", tag: "stay" },
       { t: "14:00", w: "Rest, chai at Slomo", tag: "food" },
-      { t: "16:00", w: "Coffee estate walk around Halekote", tag: "activity" },
-      { t: "18:00", w: "Sunset from estate", tag: "activity" },
+      { t: "15:30", w: "Ride to Hosahalli Gudda (~25 km)", tag: "ride" },
+      { t: "16:00", w: "Hosahalli Gudda – easy trek to viewpoint (~30-45 min)", tag: "activity" },
+      { t: "16:45", w: "Top – sunset views of Western Ghats 🌅", tag: "activity" },
+      { t: "17:30", w: "Trek down, ride back to Slomo", tag: "ride" },
+      { t: "18:30", w: "Back at Slomo, freshen up", tag: "stay" },
       { t: "20:00", w: "Dinner at Slomo", tag: "food" },
       { t: "21:00", w: "Bonfire, stargazing – no city lights", tag: "stay" }
     ],
