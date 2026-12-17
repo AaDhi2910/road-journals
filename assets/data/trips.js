@@ -5,54 +5,49 @@ const DAYS = [
     title: "Chennai → Bengaluru",
     tag: "🎄 Christmas",
     km: 345,
-    hrs: "6-7h",
-    color: "#ff6b35",
-    via: ["Ambur", "Krishnagiri"],
+    hrs: "~6h",
+    color: "#e8713a",
+    via: ["Ambur", "Krishnagiri", "Kolar"],
     coords: [
-      [13.08, 80.27],
-      [13.0, 80.1],
-      [12.95, 79.94],
-      [12.97, 79.72],
-      [12.78, 79.32],
-      [12.63, 78.73],
-      [12.52, 78.21],
-      [12.73, 77.82],
-      [12.97, 77.59]
+      [13.08, 80.27],[13.0, 80.1],[12.95, 79.94],[12.97, 79.72],
+      [12.78, 79.32],[12.63, 78.73],[12.52, 78.21],[12.73, 77.82],[12.97, 77.59]
     ],
     pins: [
       { ll: [13.08, 80.27], e: "🏁", t: "Chennai – Start" },
       { ll: [12.97, 79.72], e: "🍳", t: "Ambur – Breakfast" },
       { ll: [12.52, 78.21], e: "☕", t: "Krishnagiri – Tea" },
-      { ll: [12.97, 77.59], e: "🏨", t: "Bengaluru – Stay" }
+      { ll: [12.97, 77.59], e: "🏨", t: "Bengaluru – Loop by Zolo" }
     ],
     schedule: [
       { t: "05:00", w: "Start from Chennai", tag: "ride" },
-      { t: "08:00", w: "Ambur – Star Biryani breakfast", tag: "food" },
-      { t: "10:30", w: "Krishnagiri – tea break", tag: "food" },
-      { t: "12:30", w: "Reach Bengaluru, check in", tag: "stay" },
-      { t: "Evening", w: "Christmas night – explore Church St / Brigade Rd", tag: "activity" }
+      { t: "07:30", w: "Ambur – Star Biryani, mutton biryani / parotta breakfast", tag: "food" },
+      { t: "09:00", w: "Krishnagiri – filter coffee + banana chips", tag: "food" },
+      { t: "10:00", w: "Kolar – fuel stop", tag: "ride" },
+      { t: "11:30", w: "Reach Bengaluru, check in", tag: "stay" },
+      { t: "12:00", w: "Rest, freshen up, lunch near hotel", tag: "food" },
+      { t: "15:00", w: "Nap / chill", tag: "activity" },
+      { t: "18:00", w: "Church Street lights, Brigade Road walk", tag: "activity" },
+      { t: "20:00", w: "Dinner – Koramangala / Indiranagar", tag: "food" },
+      { t: "22:00", w: "Early sleep", tag: "stay" }
     ],
     food: [
       "Ambur – Star Biryani (mutton biryani)",
-      "Krishnagiri – filter coffee + snacks",
-      "Bengaluru – Church St / Koramangala dinner"
+      "Krishnagiri – filter coffee + banana chips",
+      "Bengaluru – Koramangala dinner"
     ],
-    stay: "Bengaluru · YOLO",
+    stay: "Bengaluru · Loop by Zolo",
     bookings: [
       {
         id: "b1-stay",
-        label: "Bengaluru Stay (Night 1)",
-        name: "YOLO",
-        ref: "₹2,060 approx · 1 night",
-        ok: false,
-        cost: 2060,
-        costType: "approximate",
-        nights: 1,
-        status: "planned"
+        label: "Bengaluru Stay (Night 1 & 7)",
+        name: "Loop by Zolo",
+        ref: "2 nights booked",
+        ok: true,
+        nights: 2,
+        status: "booked"
       }
     ],
-    gmaps:
-      "https://www.google.com/maps/dir/Chennai/Ambur,+Tamil+Nadu/Krishnagiri,+Tamil+Nadu/Bengaluru"
+    gmaps: "https://www.google.com/maps/dir/Chennai/Ambur,+Tamil+Nadu/Krishnagiri,+Tamil+Nadu/Bengaluru"
   },
   {
     day: 2,
@@ -60,97 +55,93 @@ const DAYS = [
     title: "Bengaluru → Madikeri",
     tag: "Coorg Entry",
     km: 260,
-    hrs: "5-6h",
-    color: "#ffd166",
-    via: ["Maddur", "Bylakuppe"],
+    hrs: "~6h",
+    color: "#f0c040",
+    via: ["Kunigal", "Channarayapatna", "Kushalnagar"],
     coords: [
-      [12.97, 77.59],
-      [12.8, 77.28],
-      [12.58, 77.05],
-      [12.45, 76.8],
-      [12.3, 76.65],
-      [12.09, 76.39],
-      [12.16, 76.1],
-      [12.26, 75.9],
-      [12.42, 75.74]
+      [12.97, 77.59],[12.8, 77.28],[12.58, 77.05],[12.45, 76.8],
+      [12.3, 76.65],[12.09, 76.39],[12.16, 76.1],[12.26, 75.9],[12.42, 75.74]
     ],
     pins: [
       { ll: [12.97, 77.59], e: "🏁", t: "Bengaluru – Start" },
-      { ll: [12.58, 77.05], e: "🥟", t: "Maddur – Maddur Vade" },
+      { ll: [12.58, 77.05], e: "🥟", t: "Channarayapatna – Maddur Vade" },
       { ll: [12.09, 76.39], e: "🏯", t: "Bylakuppe – Tibetan Lunch" },
-      { ll: [12.42, 75.74], e: "🏨", t: "Coorg – Misty Green" }
+      { ll: [12.42, 75.74], e: "🏨", t: "Madikeri – Airbnb" }
     ],
     schedule: [
-      { t: "08:30", w: "Leave Bengaluru", tag: "ride" },
-      { t: "10:00", w: "Maddur – famous Maddur Vade stop", tag: "food" },
-      { t: "12:30", w: "Bylakuppe – Tibetan monastery + momos lunch", tag: "food" },
+      { t: "08:30", w: "Start ride – Outer Ring Road to NH 75", tag: "ride" },
+      { t: "09:30", w: "Kunigal – fuel + filter coffee", tag: "food" },
+      { t: "10:30", w: "Channarayapatna – Maddur Vade at highway stop", tag: "food" },
+      { t: "11:30", w: "Holenarasipura – tea break, farmland roads", tag: "food" },
+      { t: "12:30", w: "Kushalnagar – Bylakuppe Tibetan monastery + momos lunch", tag: "food" },
+      { t: "14:00", w: "Kaveri bridge – photo stop", tag: "activity" },
+      { t: "14:30", w: "Ghat climb to Madikeri (30 km scenic)", tag: "ride" },
       { t: "15:00", w: "Reach Madikeri, check in", tag: "stay" },
-      { t: "17:30", w: "Raja's Seat sunset viewpoint (optional)", tag: "activity" },
-      { t: "20:00", w: "Madikeri town dinner – Coorg chicken curry", tag: "food" }
+      { t: "17:00", w: "Raja's Seat – sunset viewpoint", tag: "activity" },
+      { t: "18:00", w: "Madikeri town walk – market, spice shops", tag: "activity" },
+      { t: "20:00", w: "Dinner – Coorg chicken curry, akki roti, kadambuttu", tag: "food" }
     ],
     food: [
-      "Maddur – Maddur Vade at highway stop",
+      "Kunigal – filter coffee",
+      "Channarayapatna – Maddur Vade",
       "Bylakuppe – Tibetan momos & thukpa",
       "Madikeri – Coorg chicken curry, akki roti"
     ],
-    stay: "Coorg · Misty Green Coorg",
+    stay: "Madikeri · Airbnb",
     bookings: [
       {
         id: "b2-stay",
-        label: "Coorg Stay (Night 2 & 3)",
-        name: "Misty Green Coorg",
-        ref: "₹4,600 quoted · 2 nights · option",
-        ok: false,
-        cost: 4600,
-        costType: "quoted",
+        label: "Madikeri Stay (Night 2 & 3)",
+        name: "Airbnb",
+        ref: "2 nights booked",
+        ok: true,
         nights: 2,
-        status: "option",
-        checkout: "2026-12-28"
+        status: "booked"
       }
     ],
-    gmaps:
-      "https://www.google.com/maps/dir/Bengaluru/Maddur,+Karnataka/Bylakuppe,+Karnataka/Madikeri,+Karnataka"
+    gmaps: "https://www.google.com/maps/dir/Bengaluru/Kunigal,+Karnataka/Channarayapatna,+Karnataka/Kushalnagar,+Karnataka/Madikeri,+Karnataka"
   },
   {
     day: 3,
     date: "Sun Dec 27",
     title: "Coorg Explorer",
     tag: "No Luggage Day",
-    km: 130,
-    hrs: "3-4h riding",
-    color: "#06d6a0",
-    via: ["Mandalpatti", "Dubare"],
+    km: 80,
+    hrs: "~2h riding",
+    color: "#34d399",
+    via: ["Kushalnagar", "Dubare", "Mandalpatti"],
     coords: [
-      [12.42, 75.74],
-      [12.38, 75.65],
-      [12.42, 75.68],
-      [12.48, 75.98],
-      [12.42, 75.74]
+      [12.42, 75.74],[12.48, 75.98],[12.42, 75.74],[12.38, 75.65],[12.42, 75.74]
     ],
     pins: [
       { ll: [12.42, 75.74], e: "🏨", t: "Madikeri – Base" },
-      { ll: [12.38, 75.65], e: "⛰️", t: "Mandalpatti – Jeep Ride" },
-      { ll: [12.48, 75.98], e: "🚣", t: "Dubare – Rafting" },
-      { ll: [12.42, 75.68], e: "🌊", t: "Abbey Falls" }
+      { ll: [12.48, 75.98], e: "🚣", t: "Dubare – Rafting (optional)" },
+      { ll: [12.38, 75.65], e: "⛰️", t: "Mandalpatti – Sunset" }
     ],
     schedule: [
-      { t: "08:00", w: "Breakfast at stay", tag: "food" },
-      { t: "09:00", w: "Mandalpatti jeep ride – misty peaks", tag: "activity" },
-      { t: "11:30", w: "Abbey Falls – quick stop", tag: "activity" },
-      { t: "13:00", w: "Lunch in Madikeri / Kushalnagar", tag: "food" },
-      { t: "14:30", w: "Dubare elephant camp – rafting on Kaveri", tag: "activity" },
-      { t: "17:00", w: "Back to Madikeri", tag: "ride" },
-      { t: "20:00", w: "Bonfire + dinner at homestay", tag: "stay" }
+      { t: "08:30", w: "Breakfast done, start ride", tag: "ride" },
+      { t: "09:15", w: "Dubare – river rafting on Kaveri (~45 min, optional)", tag: "activity" },
+      { t: "10:30", w: "Chill by the river / chai", tag: "food" },
+      { t: "11:30", w: "Kushalnagar – lunch (Coorg chicken curry, kadambuttu)", tag: "food" },
+      { t: "12:30", w: "Ride back to Madikeri (30 km)", tag: "ride" },
+      { t: "13:00", w: "Rest, nap, chai at Airbnb", tag: "stay" },
+      { t: "15:00", w: "Free time – coffee estate walk / spice shopping", tag: "activity" },
+      { t: "16:00", w: "Ride to Mandalpatti base (25 km)", tag: "ride" },
+      { t: "16:15", w: "Mandalpatti jeep ride (₹3-4K/jeep, fits 4)", tag: "activity" },
+      { t: "16:45", w: "Mandalpatti top – golden hour sunset above clouds 🌅", tag: "activity" },
+      { t: "17:30", w: "Jeep down, ride back to Madikeri", tag: "ride" },
+      { t: "20:00", w: "Bonfire + dinner at homestay", tag: "food" }
     ],
     food: [
       "Homestay breakfast",
-      "Kushalnagar lunch – local Coorg cuisine",
-      "Homestay dinner + bonfire"
+      "Kushalnagar – Coorg cuisine lunch",
+      "Homestay bonfire dinner"
     ],
-    stay: "Coorg · Misty Green Coorg (same room)",
-    bookings: [{ id: "b3-raft", label: "Dubare Rafting (Dec 27)", name: "", ref: "", ok: false }],
-    gmaps:
-      "https://www.google.com/maps/dir/Madikeri/Mandalpatti+Viewpoint/Abbey+Falls/Dubare+Elephant+Camp/Madikeri"
+    stay: "Madikeri · Airbnb (same room)",
+    bookings: [
+      { id: "b3-raft", label: "Dubare Rafting (Dec 27)", name: "Optional – depends on water flow", ref: "", ok: false }
+    ],
+    gmaps: "https://www.google.com/maps/dir/Madikeri/Dubare+Elephant+Camp/Kushalnagar/Madikeri/Mandalpatti+Viewpoint/Madikeri"
   },
   {
     day: 4,
@@ -158,58 +149,53 @@ const DAYS = [
     title: "Madikeri → Mangaluru",
     tag: "🛣️ Sampaje Ghat",
     km: 140,
-    hrs: "3-4h",
-    color: "#118ab2",
-    via: ["Sampaje", "Sullia", "Panambur"],
+    hrs: "~4h",
+    color: "#60a5fa",
+    via: ["Sampaje", "Sullia", "Subrahmanya", "Bantwal"],
     coords: [
-      [12.42, 75.74],
-      [12.48, 75.65],
-      [12.53, 75.58],
-      [12.57, 75.56],
-      [12.56, 75.39],
-      [12.6, 75.2],
-      [12.7, 75.0],
-      [12.83, 74.84],
-      [12.87, 74.8]
+      [12.42, 75.74],[12.48, 75.65],[12.53, 75.58],[12.57, 75.56],
+      [12.56, 75.39],[12.6, 75.2],[12.7, 75.0],[12.83, 74.84],[12.87, 74.8]
     ],
     pins: [
       { ll: [12.42, 75.74], e: "🏁", t: "Madikeri – Start" },
       { ll: [12.57, 75.56], e: "🛣️", t: "Sampaje Ghat" },
       { ll: [12.56, 75.39], e: "☕", t: "Sullia – Tea" },
       { ll: [12.87, 74.8], e: "🌅", t: "Panambur – Sunset" },
-      { ll: [12.83, 74.84], e: "🏨", t: "Mangaluru – Stay" }
+      { ll: [12.83, 74.84], e: "🏨", t: "Mangaluru – Livstel" }
     ],
     schedule: [
-      { t: "09:00", w: "Leave Madikeri – Sampaje Ghat starts", tag: "ride" },
-      { t: "10:30", w: "Sampaje hairpins – photo stops", tag: "activity" },
-      { t: "11:30", w: "Sullia – tea + snacks", tag: "food" },
-      { t: "13:00", w: "Reach Mangaluru, check in", tag: "stay" },
-      { t: "14:00", w: "Seafood lunch – Machali / Gajalee", tag: "food" },
-      { t: "17:00", w: "Panambur Beach – sunset ride", tag: "activity" },
-      { t: "20:00", w: "Dinner – fish thali / Mangalorean chicken ghee roast", tag: "food" }
+      { t: "09:00", w: "Breakfast, checkout, start ride", tag: "ride" },
+      { t: "09:30", w: "Sampaje Ghat – 30 km hairpins, dense forest", tag: "ride" },
+      { t: "10:00", w: "Viewpoint stops – valley views, photos, reels", tag: "activity" },
+      { t: "10:45", w: "Sampaje village – chai at roadside shop", tag: "food" },
+      { t: "11:15", w: "Sullia – filter coffee + banana chips", tag: "food" },
+      { t: "11:45", w: "Subrahmanya – temple town (drive-by or quick stop)", tag: "activity" },
+      { t: "12:15", w: "Uppinangady – river crossing, scenic bridge", tag: "activity" },
+      { t: "12:45", w: "Bantwal – Netravathi river photo stop", tag: "activity" },
+      { t: "13:15", w: "Reach Mangaluru, check in", tag: "stay" },
+      { t: "13:30", w: "Seafood lunch – fish thali, chicken ghee roast", tag: "food" },
+      { t: "15:00", w: "Rest at Livstel", tag: "stay" },
+      { t: "17:00", w: "Panambur Beach – sunset 🌅", tag: "activity" },
+      { t: "19:30", w: "Dinner nearby, back to hotel", tag: "food" }
     ],
     food: [
+      "Sampaje – roadside chai",
       "Sullia – filter coffee + banana chips",
-      "Mangaluru – Machali seafood lunch",
-      "Panambur area – fish thali / chicken ghee roast dinner"
+      "Mangaluru – fish thali, chicken ghee roast, neer dosa"
     ],
-    stay: "Mangaluru · Riverfront Family Room",
+    stay: "Mangaluru · Livstel",
     bookings: [
       {
         id: "b4-stay",
         label: "Mangaluru Stay (Night 4)",
-        name: "Riverfront Family Room",
-        ref: "Airbnb · Francis Doris Skate City · ₹3,539.56 quoted · 1 night",
-        ok: false,
-        cost: 3539.56,
-        costType: "quoted",
+        name: "Livstel",
+        ref: "1 night booked",
+        ok: true,
         nights: 1,
-        status: "planned",
-        host: "Francis Doris Skate City",
-        platform: "Airbnb"
+        status: "booked"
       }
     ],
-    gmaps: "https://www.google.com/maps/dir/Madikeri/Sampaje+Ghat/Sullia/Panambur+Beach/Mangaluru"
+    gmaps: "https://www.google.com/maps/dir/Madikeri/Sampaje+Ghat/Sullia,+Karnataka/Bantwal,+Karnataka/Mangaluru"
   },
   {
     day: 5,
@@ -217,148 +203,157 @@ const DAYS = [
     title: "Mangaluru → Sakleshpur",
     tag: "🛣️ Charmadi Ghat",
     km: 185,
-    hrs: "4-5h",
-    color: "#9b5de5",
+    hrs: "~4.5h",
+    color: "#a78bfa",
     via: ["Ujire", "Charmadi", "Mudigere"],
     coords: [
-      [12.87, 74.8],
-      [12.9, 74.95],
-      [12.95, 75.12],
-      [13.0, 75.22],
-      [13.08, 75.37],
-      [13.1, 75.5],
-      [13.12, 75.64],
-      [13.05, 75.72],
-      [12.94, 75.78]
+      [12.87, 74.8],[12.9, 74.95],[12.95, 75.12],[13.0, 75.22],
+      [13.08, 75.37],[13.1, 75.5],[13.12, 75.64],[13.05, 75.72],[12.94, 75.78]
     ],
     pins: [
       { ll: [12.87, 74.8], e: "🏁", t: "Mangaluru – Start" },
       { ll: [12.95, 75.12], e: "🍳", t: "Ujire – Breakfast" },
       { ll: [13.08, 75.37], e: "🛣️", t: "Charmadi Ghat" },
       { ll: [13.12, 75.64], e: "🍽️", t: "Mudigere – Lunch" },
-      { ll: [12.94, 75.78], e: "🏨", t: "Sakleshpur – Stay" }
+      { ll: [12.94, 75.78], e: "🏨", t: "Halekote – Slomo" }
     ],
     schedule: [
-      { t: "08:30", w: "Leave Mangaluru", tag: "ride" },
-      { t: "09:30", w: "Ujire – breakfast stop", tag: "food" },
-      { t: "10:30", w: "Charmadi Ghat – 30+ hairpins, dense forest", tag: "ride" },
-      { t: "12:30", w: "Mudigere – lunch break", tag: "food" },
-      { t: "14:30", w: "Reach Sakleshpur, check in", tag: "stay" },
-      { t: "16:00", w: "Coffee estate walk / relax", tag: "activity" },
-      { t: "20:00", w: "Dinner at homestay", tag: "food" }
+      { t: "08:30", w: "Start ride from Mangaluru", tag: "ride" },
+      { t: "09:30", w: "Ujire – breakfast (idli vada, filter coffee)", tag: "food" },
+      { t: "10:15", w: "Charmadi Ghat starts – 40 km, 30+ hairpins", tag: "ride" },
+      { t: "10:45", w: "Viewpoint stops – misty valleys, waterfalls", tag: "activity" },
+      { t: "11:15", w: "Charmadi peak – best views, hairpin photo ops", tag: "activity" },
+      { t: "12:00", w: "Mudigere – exit ghat, lunch (local meals)", tag: "food" },
+      { t: "13:30", w: "Halekote – reach Slomo, check in", tag: "stay" },
+      { t: "14:00", w: "Rest, chai at Slomo", tag: "food" },
+      { t: "16:00", w: "Coffee estate walk around Halekote", tag: "activity" },
+      { t: "18:00", w: "Sunset from estate", tag: "activity" },
+      { t: "20:00", w: "Dinner at Slomo", tag: "food" },
+      { t: "21:00", w: "Bonfire, stargazing – no city lights", tag: "stay" }
     ],
     food: [
-      "Ujire – South Indian breakfast",
+      "Ujire – idli vada, filter coffee",
       "Mudigere – local meals",
-      "Sakleshpur – homestay dinner (estate food)"
+      "Slomo – homestay dinner"
     ],
-    stay: "Sakleshpur · Farmer's Son Camping Ground",
+    stay: "Halekote · Slomo",
     bookings: [
       {
         id: "b5-stay",
-        label: "Sakleshpur Stay (Night 5 & 6)",
-        name: "Farmer's Son Camping Ground",
-        ref: "₹9,200 quoted · 2 nights",
-        ok: false,
-        cost: 9200,
-        costType: "quoted",
-        nights: 2,
-        status: "planned",
-        checkout: "2026-12-31"
+        label: "Sakleshpur Stay (Night 5)",
+        name: "Slomo",
+        ref: "Halekote, Karnataka 577132 · 1 night booked",
+        ok: true,
+        nights: 1,
+        status: "booked"
       }
     ],
-    gmaps:
-      "https://www.google.com/maps/dir/Mangaluru/Ujire,+Karnataka/Charmadi+Ghat/Mudigere,+Karnataka/Sakleshpur,+Karnataka"
+    gmaps: "https://www.google.com/maps/dir/Mangaluru/Ujire,+Karnataka/Charmadi+Ghat/Mudigere,+Karnataka"
   },
   {
     day: 6,
     date: "Wed Dec 30",
-    title: "Sakleshpur Explorer",
-    tag: "No Luggage Day",
-    km: 90,
-    hrs: "2-3h riding",
-    color: "#f15bb5",
-    via: ["Manjarabad", "Bisle", "Hemavathi"],
+    title: "Halekote → Chikmagalur",
+    tag: "☕ Coffee Country",
+    km: 35,
+    hrs: "~1h",
+    color: "#f472b6",
+    via: ["Mudigere", "Devaramane"],
     coords: [
-      [12.94, 75.78],
-      [12.92, 75.77],
-      [12.72, 75.68],
-      [12.85, 75.95],
-      [12.94, 75.78]
+      [12.94, 75.78],[13.12, 75.64],[13.2, 75.7],[13.32, 75.77]
     ],
     pins: [
-      { ll: [12.94, 75.78], e: "🏨", t: "Sakleshpur – Base" },
-      { ll: [12.92, 75.77], e: "🏰", t: "Manjarabad Fort" },
-      { ll: [12.72, 75.68], e: "🌄", t: "Bisle Viewpoint" },
-      { ll: [12.85, 75.95], e: "🌊", t: "Hemavathi Backwaters" }
+      { ll: [12.94, 75.78], e: "🏁", t: "Halekote – Slomo" },
+      { ll: [13.12, 75.64], e: "☕", t: "Mudigere" },
+      { ll: [13.32, 75.77], e: "🏨", t: "Chikmagalur – Niruttara" },
+      { ll: [13.39, 75.72], e: "⛰️", t: "Mullayanagiri Peak" }
     ],
     schedule: [
-      { t: "08:00", w: "Breakfast at homestay", tag: "food" },
-      { t: "09:00", w: "Manjarabad Fort – star-shaped Tipu fort", tag: "activity" },
-      { t: "11:00", w: "Ride to Bisle – ghat road through forests", tag: "ride" },
-      { t: "12:00", w: "Bisle Viewpoint – Western Ghats panorama", tag: "activity" },
-      { t: "13:30", w: "Lunch en route", tag: "food" },
-      { t: "15:00", w: "Hemavathi backwaters – chill", tag: "activity" },
-      { t: "17:00", w: "Back to Sakleshpur", tag: "ride" },
-      { t: "20:00", w: "Bonfire + dinner – pre-NYE vibes", tag: "stay" }
+      { t: "08:30", w: "Breakfast at Slomo, checkout", tag: "food" },
+      { t: "09:00", w: "Mudigere town – chai, fuel (5 km)", tag: "food" },
+      { t: "09:30", w: "Devaramane viewpoint – Western Ghats panorama", tag: "activity" },
+      { t: "10:15", w: "Ride to Chikmagalur – coffee estate road", tag: "ride" },
+      { t: "11:00", w: "Reach Chikmagalur, check in at Niruttara", tag: "stay" },
+      { t: "11:30", w: "Lunch – Siri Cafe or local hotel (Malnad meals)", tag: "food" },
+      { t: "13:00", w: "Rest at Niruttara, nap", tag: "stay" },
+      { t: "15:00", w: "Hirekolale Lake – peaceful lake, mountain backdrop", tag: "activity" },
+      { t: "16:00", w: "Mullayanagiri Peak – 20 km ride, 300 steps to top", tag: "activity" },
+      { t: "17:00", w: "Mullayanagiri top – sunset above the clouds 🌅", tag: "activity" },
+      { t: "17:45", w: "Ride down to Chikmagalur", tag: "ride" },
+      { t: "18:30", w: "Town market – buy fresh coffee beans (souvenirs)", tag: "activity" },
+      { t: "20:00", w: "Dinner at Niruttara – chicken ghee roast, neer dosa", tag: "food" },
+      { t: "21:30", w: "Pre-NYE bonfire, chill", tag: "stay" }
     ],
-    food: ["Homestay breakfast", "Local lunch", "Homestay bonfire dinner"],
-    stay: "Sakleshpur · Farmer's Son (same room)",
-    bookings: [],
-    gmaps:
-      "https://www.google.com/maps/dir/Sakleshpur/Manjarabad+Fort/Bisle+Viewpoint/Hemavathi+Dam/Sakleshpur"
+    food: [
+      "Slomo breakfast",
+      "Mudigere chai",
+      "Siri Cafe lunch",
+      "Niruttara – Malnad dinner (chicken ghee roast, neer dosa, akki roti)"
+    ],
+    stay: "Chikmagalur · Niruttara Homestay",
+    bookings: [
+      {
+        id: "b6-stay",
+        label: "Chikmagalur Stay (Night 6)",
+        name: "Niruttara Homestay",
+        ref: "Chikkamagaluru, Karnataka 577131 · 1 night booked",
+        ok: true,
+        nights: 1,
+        status: "booked"
+      }
+    ],
+    gmaps: "https://www.google.com/maps/dir/Mudigere,+Karnataka/Chikkamagaluru,+Karnataka/Mullayanagiri"
   },
   {
     day: 7,
     date: "Thu Dec 31",
-    title: "Sakleshpur → Bengaluru",
+    title: "Chikmagalur → Bengaluru",
     tag: "🎆 NYE",
-    km: 225,
-    hrs: "4-5h",
-    color: "#ef476f",
-    via: ["Hassan", "Kunigal"],
+    km: 245,
+    hrs: "~5.5h",
+    color: "#f87171",
+    via: ["Hassan", "Channarayapatna", "Kunigal"],
     coords: [
-      [12.94, 75.78],
-      [12.98, 75.95],
-      [13.01, 76.1],
-      [13.0, 76.4],
-      [13.0, 76.7],
-      [13.02, 77.04],
-      [13.0, 77.3],
-      [12.97, 77.59]
+      [13.32, 75.77],[13.01, 76.1],[13.0, 76.4],[13.0, 76.7],
+      [13.02, 77.04],[13.0, 77.3],[12.97, 77.59]
     ],
     pins: [
-      { ll: [12.94, 75.78], e: "🏁", t: "Sakleshpur – Start" },
+      { ll: [13.32, 75.77], e: "🏁", t: "Chikmagalur – Start" },
       { ll: [13.01, 76.1], e: "🍽️", t: "Hassan – Lunch" },
       { ll: [13.02, 77.04], e: "☕", t: "Kunigal – Tea" },
-      { ll: [12.97, 77.59], e: "🎆", t: "Bengaluru – NYE · YOLO" }
+      { ll: [12.97, 77.59], e: "🎆", t: "Bengaluru – NYE · Loop by Zolo" }
     ],
     schedule: [
-      { t: "09:00", w: "Leave Sakleshpur", tag: "ride" },
-      { t: "10:30", w: "Hassan – brunch stop", tag: "food" },
-      { t: "13:00", w: "Kunigal – tea break", tag: "food" },
-      { t: "15:00", w: "Reach Bengaluru, check in, freshen up", tag: "stay" },
-      { t: "19:00", w: "NYE dinner – Indiranagar / Koramangala", tag: "food" },
-      { t: "22:00", w: "NYE party – cabs only, no riding 🍻", tag: "activity" }
+      { t: "08:30", w: "Breakfast at Niruttara, checkout", tag: "food" },
+      { t: "09:00", w: "Start ride to Bengaluru", tag: "ride" },
+      { t: "11:00", w: "Hassan – lunch (local dosa, meals)", tag: "food" },
+      { t: "13:00", w: "Channarayapatna – fuel + tea", tag: "food" },
+      { t: "14:30", w: "Kunigal – last tea break", tag: "food" },
+      { t: "16:00", w: "Reach Bengaluru, check in", tag: "stay" },
+      { t: "16:30", w: "Freshen up, rest, get ready for NYE", tag: "stay" },
+      { t: "19:00", w: "NYE dinner – Indiranagar / Koramangala / Church St", tag: "food" },
+      { t: "21:00", w: "Rooftop bars, pubs", tag: "activity" },
+      { t: "00:00", w: "🎆 HAPPY NEW YEAR!", tag: "activity" }
     ],
-    food: ["Hassan – local meals / dosa", "Kunigal – filter coffee", "Bengaluru – NYE dinner out"],
-    stay: "Bengaluru · YOLO",
+    food: [
+      "Niruttara breakfast",
+      "Hassan – local meals / dosa",
+      "Bengaluru – NYE dinner out"
+    ],
+    stay: "Bengaluru · Loop by Zolo",
     bookings: [
       {
         id: "b7-stay",
         label: "Bengaluru Stay (Night 7)",
-        name: "YOLO",
-        ref: "₹2,060 approx · 1 night",
-        ok: false,
-        cost: 2060,
-        costType: "approximate",
+        name: "Loop by Zolo",
+        ref: "Same booking as Night 1",
+        ok: true,
         nights: 1,
-        status: "planned"
+        status: "booked"
       },
       { id: "b7-nye", label: "NYE Party / Dinner Reservation", name: "", ref: "", ok: false }
     ],
-    gmaps:
-      "https://www.google.com/maps/dir/Sakleshpur/Hassan,+Karnataka/Kunigal,+Karnataka/Bengaluru"
+    gmaps: "https://www.google.com/maps/dir/Chikkamagaluru/Hassan,+Karnataka/Kunigal,+Karnataka/Bengaluru"
   },
   {
     day: 8,
@@ -366,18 +361,12 @@ const DAYS = [
     title: "Bengaluru → Chennai",
     tag: "🏠 Home",
     km: 345,
-    hrs: "6-7h",
-    color: "#aaa",
+    hrs: "~6h",
+    color: "#78788a",
     via: ["Krishnagiri", "Ambur"],
     coords: [
-      [12.97, 77.59],
-      [12.73, 77.82],
-      [12.52, 78.21],
-      [12.63, 78.73],
-      [12.78, 79.32],
-      [12.97, 79.72],
-      [13.0, 80.1],
-      [13.08, 80.27]
+      [12.97, 77.59],[12.73, 77.82],[12.52, 78.21],[12.63, 78.73],
+      [12.78, 79.32],[12.97, 79.72],[13.0, 80.1],[13.08, 80.27]
     ],
     pins: [
       { ll: [12.97, 77.59], e: "🏁", t: "Bengaluru – Start" },
@@ -386,30 +375,29 @@ const DAYS = [
       { ll: [13.08, 80.27], e: "🏠", t: "Chennai – Home" }
     ],
     schedule: [
-      { t: "08:00", w: "Leave Bengaluru (easy start, hangover recovery)", tag: "ride" },
-      { t: "10:00", w: "Krishnagiri – brunch", tag: "food" },
-      { t: "12:30", w: "Ambur – biryani lunch", tag: "food" },
-      { t: "15:00", w: "Reach Chennai 🏠", tag: "stay" }
+      { t: "09:00", w: "Late start – hangover recovery 😄", tag: "ride" },
+      { t: "11:00", w: "Krishnagiri – brunch (filter coffee + dosa)", tag: "food" },
+      { t: "13:00", w: "Ambur – mutton biryani, last meal of the trip", tag: "food" },
+      { t: "15:30", w: "Chennai – 🏠 Home!", tag: "stay" }
     ],
-    food: ["Krishnagiri – brunch", "Ambur – mutton biryani for the road"],
+    food: ["Krishnagiri – brunch", "Ambur – mutton biryani"],
     stay: "Home 🏠",
     bookings: [],
-    gmaps:
-      "https://www.google.com/maps/dir/Bengaluru/Krishnagiri,+Tamil+Nadu/Ambur,+Tamil+Nadu/Chennai"
+    gmaps: "https://www.google.com/maps/dir/Bengaluru/Krishnagiri,+Tamil+Nadu/Ambur,+Tamil+Nadu/Chennai"
   }
 ];
 
 const MAP_EMBEDS = [
   {
     label: "Full Trip",
-    src: "https://maps.google.com/maps?saddr=Chennai,+Tamil+Nadu&daddr=Bengaluru,+Karnataka+to:Madikeri,+Karnataka+to:Mangaluru,+Karnataka+to:Sakleshpur,+Karnataka+to:Bengaluru,+Karnataka+to:Chennai,+Tamil+Nadu&dirflg=d&output=embed"
+    src: "https://maps.google.com/maps?saddr=Chennai,+Tamil+Nadu&daddr=Bengaluru,+Karnataka+to:Madikeri,+Karnataka+to:Mangaluru,+Karnataka+to:Mudigere,+Karnataka+to:Chikkamagaluru,+Karnataka+to:Bengaluru,+Karnataka+to:Chennai,+Tamil+Nadu&dirflg=d&output=embed"
   },
   {
     label: "D1: CHE→BLR",
     src: "https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d500000!2d78.9!3d13.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x3a5265ea4f7d3361%3A0x6e61a70b6571e!2sChennai!3m2!1d13.0826802!2d80.2707184!4m5!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru!3m2!1d12.9715987!2d77.5945627!5e0!3m2!1sen!2sin!4v1"
   },
   {
-    label: "D2: BLR→Madikeri",
+    label: "D2: BLR→MDK",
     src: "https://www.google.com/maps/embed?pb=!1m34!1m12!1m3!1d400000!2d76.5!3d12.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m19!3e0!4m5!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru!3m2!1d12.9715987!2d77.5945627!4m5!1s0x3ba5398065640531%3A0x8e498d4696c1a3c8!2sBylakuppe!3m2!1d12.0944!2d76.3867!4m5!1s0x3ba4982b720be1c7%3A0x480de89b82498710!2sMadikeri!3m2!1d12.4209!2d75.7382!5e0!3m2!1sen!2sin!4v1"
   },
   {
@@ -425,12 +413,12 @@ const MAP_EMBEDS = [
     src: "https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d200000!2d75.3!3d12.95!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x3ba35f26a9e6975f%3A0xa44087e28d16a!2sMangaluru!3m2!1d12.9141!2d74.856!4m5!1s0x3baf30d0f7c8419d%3A0x68e17f39effc7!2sSakleshpur!3m2!1d12.9405!2d75.7847!5e0!3m2!1sen!2sin!4v1"
   },
   {
-    label: "D6: Sakleshpur",
-    src: "https://www.google.com/maps/embed?pb=!1m34!1m12!1m3!1d100000!2d75.75!3d12.85!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m19!3e0!4m5!1s0x3baf30d0f7c8419d%3A0x68e17f39effc7!2sSakleshpur!3m2!1d12.9405!2d75.7847!4m5!1s0x3baf2e4fc97a8639%3A0xbff3b2f789e4a68c!2sManjarabad+Fort!3m2!1d12.9221!2d75.7682!4m5!1s0x3ba51b6ed18e17bb%3A0x5cd0cbb33b4fa0d7!2sBisle+Ghat+Viewpoint!3m2!1d12.7148!2d75.6826!5e0!3m2!1sen!2sin!4v1"
+    label: "D6: CKM",
+    src: "https://www.google.com/maps/embed?pb=!1m34!1m12!1m3!1d150000!2d75.75!3d13.1!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m19!3e0!4m5!1s0x3baf30d0f7c8419d%3A0x68e17f39effc7!2sMudigere!3m2!1d13.1167!2d75.6381!4m5!1s0x3bae4575993fe3a1%3A0x1e6e45e68eadae7c!2sChikkamagaluru!3m2!1d13.3161!2d75.7720!4m5!1s0x3ba542aa067c6865%3A0xc768d7fca041c18c!2sMullayanagiri!3m2!1d13.3923!2d75.7238!5e0!3m2!1sen!2sin!4v1"
   },
   {
     label: "D7: NYE→BLR",
-    src: "https://www.google.com/maps/embed?pb=!1m34!1m12!1m3!1d300000!2d76.6!3d12.95!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m19!3e0!4m5!1s0x3baf30d0f7c8419d%3A0x68e17f39effc7!2sSakleshpur!3m2!1d12.9405!2d75.7847!4m5!1s0x3bae4e4cfae88eef%3A0x374f288085a04f59!2sHassan!3m2!1d13.0068!2d76.0996!4m5!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru!3m2!1d12.9715987!2d77.5945627!5e0!3m2!1sen!2sin!4v1"
+    src: "https://www.google.com/maps/embed?pb=!1m40!1m12!1m3!1d300000!2d76.4!3d13.1!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m25!3e0!4m5!1s0x3bae4575993fe3a1%3A0x1e6e45e68eadae7c!2sChikkamagaluru!3m2!1d13.3161!2d75.7720!4m5!1s0x3bae4e4cfae88eef%3A0x374f288085a04f59!2sHassan!3m2!1d13.0068!2d76.0996!4m5!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru!3m2!1d12.9715987!2d77.5945627!5e0!3m2!1sen!2sin!4v1"
   },
   {
     label: "D8: BLR→CHE",
@@ -461,50 +449,39 @@ const CHECKS = [
   "Bluetooth earpiece (for nav)",
   "Cash (₹5000+)",
   "UPI backup",
-  "Cold cream / moisturizer",
-  "Towel (quick dry)"
+  "Moisturizer",
+  "Quick-dry towel"
 ];
 
 const waText = `🏍️ *COFFEE, COAST & CURVES* 🏍️
 ━━━━━━━━━━━━━━━━━━
 
 📅 Dec 25 (Fri) → Jan 1 (Thu)
-👥 4 Riders · ~1,720 km · 7 Nights
-🛣️ Ghats: Sampaje + Charmadi + Bisle
+👥 4 Riders · ~1,635 km · 7 Nights
+🛣️ Ghats: Sampaje + Charmadi
 
 *THE ROUTE:*
-Chennai → Bengaluru → Bylakuppe → Madikeri → Sampaje → Mangaluru → Charmadi → Sakleshpur → Hassan → Bengaluru → Chennai
+Chennai → Bengaluru → Bylakuppe → Madikeri → Sampaje → Mangaluru → Charmadi → Mudigere → Chikmagalur → Hassan → Bengaluru → Chennai
 
 *DAY-WISE:*
 D1 🎄 Chennai → Bengaluru (345 km)
-D2 🏯 Bengaluru → Madikeri via Bylakuppe (260 km)
-D3 ⛰️ Coorg: Mandalpatti + Dubare rafting (130 km)
+D2 🏯 Bengaluru → Madikeri via NH75 (260 km)
+D3 ⛰️ Coorg: Rafting + Mandalpatti sunset (80 km)
 D4 🛣️ Madikeri → Mangaluru via Sampaje (140 km)
-D5 🛣️ Mangaluru → Sakleshpur via Charmadi (185 km)
-D6 🏰 Sakleshpur: Fort + Bisle + Hemavathi (90 km)
-D7 🎆 Sakleshpur → Bengaluru – NYE! (225 km)
+D5 🛣️ Mangaluru → Halekote via Charmadi (185 km)
+D6 ☕ Halekote → Chikmagalur + Mullayanagiri sunset (35 km)
+D7 🎆 Chikmagalur → Bengaluru – NYE! (245 km)
 D8 🏠 Bengaluru → Chennai (345 km)
 
-*STAYS (7 Nights · ~₹21,460 total · ~₹5,365 / person):*
-🏨 Bengaluru · YOLO × 2 (D1 + D7) · ~₹2,060 each
-🏨 Coorg · Misty Green Coorg × 2 (D2 + D3) · ₹4,600 option
-🏨 Mangaluru · Riverfront Family Room × 1 (D4) · ₹3,540 Airbnb
-🏨 Sakleshpur · Farmer's Son Camping Ground × 2 (D5 + D6) · ₹9,200
-
-*BOOK:*
-🎟️ Dubare Rafting – Dec 27
-
-No riding on NYE night 🍻🚕
+*STAYS (All Booked ✅):*
+🏨 Bengaluru – Loop by Zolo (D1 + D7)
+🏨 Madikeri – Airbnb (D2 + D3)
+🏨 Mangaluru – Livstel (D4)
+🏨 Sakleshpur – Slomo, Halekote (D5)
+🏨 Chikmagalur – Niruttara Homestay (D6)
 
 LFG boys! 🔥`;
 
-/*
- * Trip registry
- * -------------
- * The UI reads one normalized trip object instead of depending on the
- * individual constants above. Add future trips to this array using the same
- * shape, then change CURRENT_TRIP_ID when that trip becomes active.
- */
 const TRIPS = [
   {
     id: "coffee-coast-curves-2026",
@@ -519,34 +496,26 @@ const TRIPS = [
     origin: "Chennai",
     destination: "Chennai",
     metrics: {
-      distanceKm: 1720,
+      distanceKm: 1635,
       days: 8,
       nights: 7,
       riders: 4,
       bikes: 4,
-      ghats: 3
+      ghats: 2
     },
     budget: {
-      defaultMileage: 35,
+      defaultMileage: 40,
       petrolPrice: 102,
-      stayPerNight: 3066,
+      stayPerPerson: 5000,
+      stayBudgetType: "total-per-person",
       foodPerDayPerPerson: 800
     },
-    accommodation: {
-      currency: "INR",
-      totalNights: 7,
-      totalCost: 21459.56,
-      perPerson: 5364.89,
-      coorgAlternative: {
-        property: "Farmer's Son Camping Ground",
-        cost: 9200
-      }
-    },
     bikes: [
-      { name: "KTM Duke 390", mileage: 22 },
-      { name: "Kawasaki Ninja 300", mileage: 22 },
-      { name: "Honda CB300F", mileage: 30 },
-      { name: "Royal Enfield Himalayan 411", mileage: 30 }
+      { name: "Duke 390", mileage: 21 },
+      { name: "Ninja 300", mileage: 21 },
+      { name: "TVS RR 310", mileage: 28 },
+      { name: "Honda CB350", mileage: 40 },
+      { name: "Himalayan", mileage: 35 }
     ],
     days: DAYS,
     maps: MAP_EMBEDS,
