@@ -457,7 +457,7 @@ const waText = `🏍️ *COFFEE, COAST & CURVES* 🏍️
 ━━━━━━━━━━━━━━━━━━
 
 📅 Dec 25 (Fri) → Jan 1 (Thu)
-👥 4 Riders · ~1,635 km · 7 Nights
+👥 5 Riders · ~1,635 km · 7 Nights
 🛣️ Ghats: Sampaje + Charmadi
 
 *THE ROUTE:*
@@ -499,8 +499,8 @@ const TRIPS = [
       distanceKm: 1635,
       days: 8,
       nights: 7,
-      riders: 4,
-      bikes: 4,
+      riders: 5,
+      bikes: 5,
       ghats: 2
     },
     budget: {
